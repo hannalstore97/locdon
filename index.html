@@ -252,7 +252,7 @@ html,body{height:100%;font-family:var(--f-body);-webkit-font-smoothing:antialias
 .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pick-block{border:1px solid rgba(220,198,170,.5);border-radius:9px;overflow:hidden}
 .pick-blk-hdr{padding:7px 11px;font-family:var(--f-head);font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tan)}
-.ph-nbd{background:var(--dark)}.ph-nbl{background:#3d2a1c}.ph-js01{background:var(--brown)}.ph-gy3{background:#1e2030}.ph-cloud{background:#4a3a68}.ph-luna{background:#2a5a8a}.ph-blush{background:#a8546a}.ph-other{background:#555}
+.ph-nbd{background:var(--dark)}.ph-nbl{background:#3d2a1c}.ph-js01{background:var(--brown)}.ph-gy3{background:#1e2030}.ph-cloud{background:#4a3a68}.ph-luna{background:#2a5a8a}.ph-blush{background:#a8546a}.ph-dotty{background:#8a6a3a}.ph-other{background:#555}
 .pick-tbl{width:100%;border-collapse:collapse;font-size:11px}
 .pick-tbl th{padding:5px 7px;text-align:center;background:var(--cream);font-family:var(--f-head);font-size:8px;font-weight:700;color:var(--brown);border-bottom:1px solid rgba(220,198,170,.4)}
 .pick-tbl th.l{text-align:left;padding-left:10px}
@@ -356,7 +356,7 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
 .dash-prod-block{background:var(--white);border:1px solid rgba(220,198,170,.5);border-radius:14px;overflow:hidden;margin-bottom:14px}
 .dash-prod-title{display:grid;grid-template-columns:1fr auto;align-items:stretch}
 .dash-prod-name{padding:10px 16px;font-family:var(--f-head);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tan)}
-.dp-nbd{background:#BE735E}.dp-nbl{background:var(--green)}.dp-bsl{background:var(--brown)}.dp-gy3{background:var(--dark)}.dp-cloud{background:#7a5fa8}.dp-luna{background:#2a5a8a}.dp-blush{background:#a8546a}
+.dp-nbd{background:#BE735E}.dp-nbl{background:var(--green)}.dp-bsl{background:var(--brown)}.dp-gy3{background:var(--dark)}.dp-cloud{background:#7a5fa8}.dp-luna{background:#2a5a8a}.dp-blush{background:#a8546a}.dp-dotty{background:#c4913a}
 .dash-action{padding:8px 16px;font-size:12px;font-weight:600;display:flex;align-items:center}
 .da-red{background:var(--red-bg);color:var(--red-fg)}.da-org{background:var(--org-bg);color:var(--org-fg)}
 .da-yel{background:var(--yel-bg);color:var(--yel-fg)}.da-grn{background:var(--grn-bg);color:var(--grn-fg)}
@@ -737,7 +737,7 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
       <div id="plSummaryBanner"></div>
       <div class="mode-badge" id="modeBadge">
         <span class="mode-dot" id="modeDot"></span>
-        <span class="mode-txt" id="modeTxt">Chế độ: Shopee · NBD / NB01 / GY3 / JS01 / CLOUD / LUNA / BLUSH</span>
+        <span class="mode-txt" id="modeTxt">Chế độ: Shopee · NBD / NB01 / GY3 / JS01 / CLOUD / LUNA / BLUSH / DOTTY</span>
       </div>
       <div class="drop" id="dropZone" onclick="triggerFile()">
         <div class="drop-ring"><span id="dropIco">📤</span></div>
@@ -881,6 +881,7 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
     <button class="kho-tab" onclick="setOrdTab('CLD',this)">Cloud</button>
     <button class="kho-tab" onclick="setOrdTab('LUN',this)">Luna</button>
     <button class="kho-tab" onclick="setOrdTab('BLH',this)">Blush</button>
+    <button class="kho-tab" onclick="setOrdTab('DOT',this)">Dotty Girl Set</button>
   </div>
 
   <!-- Form thêm đợt mới -->
@@ -976,6 +977,7 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
       <button class="kho-tab" onclick="setInvTab('CLD',this)">Cloud</button>
     <button class="kho-tab" onclick="setInvTab('LUN',this)">Luna</button>
     <button class="kho-tab" onclick="setInvTab('BLH',this)">Blush</button>
+    <button class="kho-tab" onclick="setInvTab('DOT',this)">Dotty Girl Set</button>
     </div>
     <div class="card" id="updateKhoCard" style="display:none">
       <div class="card-body" style="padding:18px 22px">
@@ -1007,6 +1009,7 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
         <div class="kho-tab" onclick="setKhoTab('CLD',this)">Cloud</div>
     <div class="kho-tab" onclick="setKhoTab('LUN',this)">Luna</div>
     <div class="kho-tab" onclick="setKhoTab('BLH',this)">Blush</div>
+    <div class="kho-tab" onclick="setKhoTab('DOT',this)">Dotty Girl Set</div>
       </div>
       <div style="margin:6px 0 10px;display:flex;align-items:center;gap:8px">
         <span class="manual-lbl" style="margin:0">Ngày đếm kho</span>
@@ -1064,6 +1067,7 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
     <button class="kho-tab" onclick="setSalesDetailProd('CLD',this)">Cloud</button>
     <button class="kho-tab" onclick="setSalesDetailProd('LUN',this)">Luna</button>
     <button class="kho-tab" onclick="setSalesDetailProd('BLH',this)">Blush</button>
+    <button class="kho-tab" onclick="setSalesDetailProd('DOT',this)">Dotty Girl Set</button>
   </div>
 
   <!-- Điền đơn đi theo ngày (lưới) -->
@@ -1078,7 +1082,7 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
             <option value="NBL">NB Lót</option>
             <option value="BSL">Bodysuit</option>
             <option value="GY3">Gym3</option>
-            <option value="CLD">Cloud</option><option value="LUN">Luna</option><option value="BLH">Blush</option>
+            <option value="CLD">Cloud</option><option value="LUN">Luna</option><option value="BLH">Blush</option><option value="DOT">Dotty Girl Set</option>
           </select>
         </div>
         <div id="manualGridHint" style="font-size:11px;color:#9A8070;padding-bottom:8px"></div>
@@ -1100,7 +1104,7 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
         <div><div class="manual-lbl">Sản phẩm</div>
           <select id="arrProd" onchange="renderArrGrid()">
             <option value="QNB">Quần Nịt Bụng</option><option value="NBL">NB Lót</option>
-            <option value="BSL">Bodysuit</option><option value="GY3">Gym3</option><option value="CLD">Cloud</option><option value="LUN">Luna</option><option value="BLH">Blush</option>
+            <option value="BSL">Bodysuit</option><option value="GY3">Gym3</option><option value="CLD">Cloud</option><option value="LUN">Luna</option><option value="BLH">Blush</option><option value="DOT">Dotty Girl Set</option>
           </select>
         </div>
         <div style="flex:1;min-width:180px"><div class="manual-lbl">Tên lô / ghi chú (vd: Hàng trả, Đợt 74)</div><input type="text" id="arrNote" placeholder="Hàng trả" style="width:100%"></div>
@@ -1208,18 +1212,33 @@ const RULES={QNB:{min:3000,lead:20,name:'Quần Nịt Bụng',code:'NBD',cls:'dp
              GY3:{min:500, lead:20,name:'Gym3',          code:'GY3', cls:'dp-gy3'},
              CLD:{min:200, lead:20,name:'Cloud',          code:'CLOUD', cls:'dp-cloud'},
              LUN:{min:200, lead:20,name:'Luna',         code:'LUNA', cls:'dp-luna'},
-             BLH:{min:200, lead:20,name:'Blush',        code:'BLUSH', cls:'dp-blush'}};
+             BLH:{min:200, lead:20,name:'Blush',        code:'BLUSH', cls:'dp-blush'},
+             DOT:{min:200, lead:20,name:'Dotty Girl Set',code:'DOTTY', cls:'dp-dotty'}};
 const SZ=['XS/S','XS','S','M/L','M','L','XL/2XL','XL/XXL','XL','XXL','2XL','3XL','4XL','5XL','6XL'];
 const SZP='(XS\\/S|M\\/L|XL\\/2XL|XL\\/XXL|XS|S|M|L|XL|XXL|2XL|3XL|4XL|5XL|6XL)';
-const PICK_SIZES={NBD:['XS/S','M/L','XL/2XL','3XL','4XL','5XL','6XL'],NB01:['XS/S','M/L','XL/2XL','3XL','4XL','5XL','6XL'],JS01:['S','M','L','XL','2XL','3XL'],GY3:['S','M'],CLOUD:['S','M','L','XL'],LUNA:['S','M','L','XL'],BLUSH:['S','M','L','XL']};
-const PICK_COLORS={NBD:['Đen','Da'],NB01:['Đen','Da'],JS01:['Đen','Nâu','Da'],GY3:['Đen','Nâu'],CLOUD:['Đen','Nâu','Hồng','Hồng Baby','Xanh','Vàng','Tím','Xanh Navy','Kem'],LUNA:['Xanh Navy','Xanh Blue','Xanh Rêu','Đen','Tím Mận'],BLUSH:['Xanh Baby','Xanh Mint','Đen','Tím Mận','Nâu Chocolate']};
+// ── DOTTY GIRL SET: mỗi màu là 1 set PHỐI 2 MÀU (VD "Vàng Kem – Nâu Socola") → luôn coi là 1 màu, KHÔNG phải combo.
+// dotColor() quy mọi cách ghi (đủ tên, viết tắt "Vàng kem", "Chấm bi", "Hồng baby"…) về đúng 1 trong 4 màu chuẩn; không nhận ra → null.
+const DOTTY_COLORS=['Vàng Kem – Nâu Socola','Trắng – Đen Chấm Bi','Xanh Baby – Xanh Navy','Hồng Baby – Tím Mận'];
+function dotColor(raw){
+  const s=String(raw||'').normalize('NFC').toLowerCase().trim();if(!s)return null;
+  if(/chấm|cham\s*bi|trắng|trang|white|polka|dot/.test(s))return DOTTY_COLORS[1];
+  if(/vàng|vang|kem|cream|socola|chocolate|nâu|nau|brown|yellow/.test(s))return DOTTY_COLORS[0];
+  if(/hồng|hong|pink|mận|tím|tim|plum/.test(s))return DOTTY_COLORS[3];
+  if(/xanh|navy|blue/.test(s))return DOTTY_COLORS[2];
+  if(/đen|den|black/.test(s))return DOTTY_COLORS[1];
+  return null;
+}
+// Mẫu regex màu Dotty — đặt ĐẦU danh sách màu để cả cụm 2 màu được bắt trọn thành 1 màu
+const DOT_COLRE='Vàng\\s*Kem\\s*[-–—]?\\s*Nâu\\s*S[oô]c[oô]la|Vang\\s*Kem\\s*[-–—]?\\s*Nau\\s*Socola|Trắng\\s*[-–—]?\\s*Đen\\s*Chấm\\s*Bi|Trang\\s*[-–—]?\\s*Den\\s*Cham\\s*Bi|Xanh\\s*Baby\\s*[-–—]?\\s*Xanh\\s*Navy|Hồng\\s*Baby\\s*[-–—]?\\s*Tím\\s*Mận|Hong\\s*Baby\\s*[-–—]?\\s*Tim\\s*Man|Vàng\\s*Kem|Nâu\\s*S[oô]c[oô]la|Đen\\s*Chấm\\s*Bi|Chấm\\s*Bi|Trắng';
+const PICK_SIZES={NBD:['XS/S','M/L','XL/2XL','3XL','4XL','5XL','6XL'],NB01:['XS/S','M/L','XL/2XL','3XL','4XL','5XL','6XL'],JS01:['S','M','L','XL','2XL','3XL'],GY3:['S','M'],CLOUD:['S','M','L','XL'],LUNA:['S','M','L','XL'],BLUSH:['S','M','L','XL'],DOTTY:['S','M','L','XL']};
+const PICK_COLORS={NBD:['Đen','Da'],NB01:['Đen','Da'],JS01:['Đen','Nâu','Da'],GY3:['Đen','Nâu'],CLOUD:['Đen','Nâu','Hồng','Hồng Baby','Xanh','Vàng','Tím','Xanh Navy','Kem'],LUNA:['Xanh Navy','Xanh Blue','Xanh Rêu','Đen','Tím Mận'],BLUSH:['Xanh Baby','Xanh Mint','Đen','Tím Mận','Nâu Chocolate'],DOTTY:DOTTY_COLORS};
 // Tên màu theo từng SP (Luna gọi xanh thường là Xanh Blue; Cloud gọi là Xanh)
 const PICK_COLOR_ALIAS={LUNA:{'Xanh':'Xanh Blue','Xanh Dương':'Xanh Blue'},CLOUD:{'Xanh Dương':'Xanh'},BLUSH:{'Nâu':'Nâu Chocolate'}};
 // Tồn kho nhà cho cảnh báo lúc soạn hàng (map mã sort → mã Đi Đơn)
 let PICK_STOCK={},PICK_STOCK_READY=false;
 let HT_INV=null;   // đếm đơn hoả tốc / ngoại sàn (nhiều file PDF)
-const PICK_PMAP={NBD:'QNB',NB01:'NBL',JS01:'BSL',GY3:'GY3',CLOUD:'CLD',LUNA:'LUN',BLUSH:'BLH'};
-function pickColToSales(salesProd,c){c=(c||'').toLowerCase();if(c.includes('đen')||c.includes('den'))return 'ĐEN';if(c.includes('nâu')||c.includes('nau')||c.includes('chocolate')||c.includes('socola'))return salesProd==='BLH'?'NÂU CHOCOLATE':'NÂU';if(c.includes('mận'))return 'TÍM MẬN';if(c.includes('đỏ')||c.includes('burgundy'))return 'ĐỎ ĐÔ';if(c.includes('rêu')||c.includes('reu'))return 'XANH RÊU';if(c.includes('mint'))return 'XANH MINT';if(c.includes('xanh')&&c.includes('baby')||c.includes('baby blue'))return 'XANH BABY';if(c.includes('baby'))return 'HỒNG BABY';if(/\bkem\b|cream/.test(c))return 'KEM';if(c.includes('hồng')||c.includes('hong'))return 'HỒNG';if(c.includes('navy'))return 'XANH NAVY';if(c.includes('xanh')||c.includes('blue'))return salesProd==='LUN'?'XANH BLUE':'XANH';if(c.includes('vàng')||c.includes('vang')||c.includes('yellow'))return 'VÀNG';if(c.includes('tím')||c.includes('tim')||c.includes('purple'))return 'TÍM';if(c.includes('nude')||c==='da')return salesProd==='BSL'?'DA':'Da';return c;}
+const PICK_PMAP={NBD:'QNB',NB01:'NBL',JS01:'BSL',GY3:'GY3',CLOUD:'CLD',LUNA:'LUN',BLUSH:'BLH',DOTTY:'DOT'};
+function pickColToSales(salesProd,c){if(salesProd==='DOT'){const d=dotColor(c);return d?d.toUpperCase():String(c||'').toUpperCase();}c=(c||'').toLowerCase();if(c.includes('đen')||c.includes('den'))return 'ĐEN';if(c.includes('nâu')||c.includes('nau')||c.includes('chocolate')||c.includes('socola'))return salesProd==='BLH'?'NÂU CHOCOLATE':'NÂU';if(c.includes('mận'))return 'TÍM MẬN';if(c.includes('đỏ')||c.includes('burgundy'))return 'ĐỎ ĐÔ';if(c.includes('rêu')||c.includes('reu'))return 'XANH RÊU';if(c.includes('mint'))return 'XANH MINT';if(c.includes('xanh')&&c.includes('baby')||c.includes('baby blue'))return 'XANH BABY';if(c.includes('baby'))return 'HỒNG BABY';if(/\bkem\b|cream/.test(c))return 'KEM';if(c.includes('hồng')||c.includes('hong'))return 'HỒNG';if(c.includes('navy'))return 'XANH NAVY';if(c.includes('xanh')||c.includes('blue'))return salesProd==='LUN'?'XANH BLUE':'XANH';if(c.includes('vàng')||c.includes('vang')||c.includes('yellow'))return 'VÀNG';if(c.includes('tím')||c.includes('tim')||c.includes('purple'))return 'TÍM';if(c.includes('nude')||c==='da')return salesProd==='BSL'?'DA':'Da';return c;}
 
 // ═══ INIT ════════════════════════════════════════════════════════
 window.addEventListener('DOMContentLoaded',async ()=>{
@@ -1431,7 +1450,7 @@ function nSize(s){
 }
 const szR=s=>{const i=SZ.indexOf(s);return i<0?999:i;};
 const srtG=g=>[...g].sort((a,b)=>szR(a.size)-szR(b.size));
-function mkB(){return{NBD:{BLACK:[],DA:[],COMBO:[]},NB01:{BLACK:[],DA:[],COMBO:[]},GY3:{BLACK:[],BROWN:[]},JS01:{BLACK:[],BROWN:[],DA:[]},CLOUD:{BLACK:[],BROWN:[],PINK:[],BABYPINK:[],BLUE:[],YELLOW:[],PURPLE:[],NAVY:[],CREAM:[]},LUNA:{NAVY:[],BLUE:[],MOSS:[],BLACK:[],PLUM:[]},BLUSH:{BABYBLUE:[],MINT:[],BLACK:[],PLUM:[],BROWN:[]},CB01:[],MULTI:[],OTHER:[]};}
+function mkB(){return{NBD:{BLACK:[],DA:[],COMBO:[]},NB01:{BLACK:[],DA:[],COMBO:[]},GY3:{BLACK:[],BROWN:[]},JS01:{BLACK:[],BROWN:[],DA:[]},CLOUD:{BLACK:[],BROWN:[],PINK:[],BABYPINK:[],BLUE:[],YELLOW:[],PURPLE:[],NAVY:[],CREAM:[]},LUNA:{NAVY:[],BLUE:[],MOSS:[],BLACK:[],PLUM:[]},BLUSH:{BABYBLUE:[],MINT:[],BLACK:[],PLUM:[],BROWN:[]},DOTTY:Object.fromEntries(DOTTY_COLORS.map(c=>[c,[]])),CB01:[],MULTI:[],OTHER:[]};}
 function getTQ(t){const m=(t||'').normalize('NFC').match(/T[oổ]ng\s*SL[^:]*:?\s*(\d+)/i);return m?parseInt(m[1]):null;}
 
 // ═══ SHOPEE PARSER v2 (nhận diện theo MÃ PHÂN LOẠI, chịu được tên SP generic + cắt dòng) ═══
@@ -1443,8 +1462,8 @@ function getTQ(t){const m=(t||'').normalize('NFC').match(/T[oổ]ng\s*SL[^:]*:?\
 // Shopee cắt dòng theo độ rộng ký tự (không theo từ) → pdf.js chèn khoảng trắng vào GIỮA mã/màu.
 // Cách xử lý: bỏ HẾT khoảng trắng trong phần mô tả rồi mới so khớp, nên cắt dòng ở đâu cũng không ảnh hưởng.
 // Không khớp đúng mẫu → đưa vào OTHER + ghi log lý do, KHÔNG đoán.
-const SHP_CODES='NBD|NB01|GY3|JS01|CB01|CLOUD|LUNA|BLUSH';
-const SHP_COLORS='Xanh\\s*Baby|Baby\\s*Blue|Tím\\s*Mận|Tim\\s*Mận|Đỏ\\s*Mận|Nâu\\s*Chocolate|Nau\\s*Chocolate|Chocolate|Socola|Hồng\\s*Baby|Hong\\s*Baby|Baby\\s*Pink|Xanh\\s*Navy|Xanh\\s*Mint|Xanh\\s*Rêu|Xanh\\s*Reu|Xanh\\s*Blue|Xanh\\s*Dương|Xanh\\s*Duong|Đỏ\\s*Đô|Đỏ|Mint|Burgundy|Đen|Den|Black|Nude|Nâu|Nau|Brown|Da|Kem|Cream|Hồng|Hong|Navy|Xanh|Vàng|Vang|Tím|Tim';
+const SHP_CODES='NBD|NB01|GY3|JS01|CB01|CLOUD|LUNA|BLUSH|DOTTY';
+const SHP_COLORS=DOT_COLRE+'|Xanh\\s*Baby|Baby\\s*Blue|Tím\\s*Mận|Tim\\s*Mận|Đỏ\\s*Mận|Nâu\\s*Chocolate|Nau\\s*Chocolate|Chocolate|Socola|Hồng\\s*Baby|Hong\\s*Baby|Baby\\s*Pink|Xanh\\s*Navy|Xanh\\s*Mint|Xanh\\s*Rêu|Xanh\\s*Reu|Xanh\\s*Blue|Xanh\\s*Dương|Xanh\\s*Duong|Đỏ\\s*Đô|Đỏ|Mint|Burgundy|Đen|Den|Black|Nude|Nâu|Nau|Brown|Da|Kem|Cream|Hồng|Hong|Navy|Xanh|Vàng|Vang|Tím|Tim';
 const SHP_SIZES='XS\\/S|M\\/L|XL\\/XXL|XL\\/2XL|XXXL|6XL|5XL|4XL|3XL|2XL|XXL|XL|XS|S|M|L';
 // Phân loại CÓ mã, neo ở CUỐI mô tả: <MÃ>[-,:]?[Combo]<Màu>[+<Màu>…][,]<Size>
 const SHP_RE_CODE=new RegExp(`(?:^|[^A-Z0-9])(${SHP_CODES})[-,:]?(Combo)?((?:${SHP_COLORS})(?:\\+(?:${SHP_COLORS}))*),?(${SHP_SIZES})$`,'i');
@@ -1485,7 +1504,7 @@ const SKU_TOK_COLOR=new RegExp(`(?<![\\p{L}\\p{N}])((?:${SHP_COLORS})(?:\\s*\\+\
 // Size ghép (XS/S, M/L, XL/XXL…) đứng trước trong SHP_SIZES nên được bắt trọn; "XL / XXL" tách rời vẫn quy về cùng 1 nhóm size
 const SKU_TOK_SIZE=new RegExp(`(?<![\\p{L}\\p{N}])(${SHP_SIZES})(?![\\p{L}\\p{N}])`,'giu');
 function skuProdKey(code){return code==='CB01'?'NBD':code;}
-function skuColorOk(code,c){const p=skuProdKey(code),col=pColor(c);return (PICK_COLORS[p]||[]).includes((PICK_COLOR_ALIAS[p]||{})[col]||col);}
+function skuColorOk(code,c){const p=skuProdKey(code);if(p==='DOTTY')return !!dotColor(c);const col=pColor(c);return (PICK_COLORS[p]||[]).includes((PICK_COLOR_ALIAS[p]||{})[col]||col);}
 function skuScan(seg,code){
   const cg=[...new Map([...seg.matchAll(SKU_TOK_COLOR)].map(x=>{const cs=shpColorsOf(x[1]);return [[...cs].sort().join('+'),cs];})).values()];
   const sz=[...new Set([...seg.matchAll(SKU_TOK_SIZE)].map(x=>nGroupSize(code,x[1])))];
@@ -1514,7 +1533,7 @@ function shpCodesInName(desc){return [...new Set([...(desc||'').normalize('NFC')
 function nGroupSize(code,rawSize){
   let s=(rawSize||'').toUpperCase().replace(/\s/g,'');
   if(s==='XXXL')s='3XL';
-  return pSize(s,(code==='JS01'||code==='GY3'||code==='CLOUD'||code==='LUNA'||code==='BLUSH')?code:'NBD');
+  return pSize(s,(code==='JS01'||code==='GY3'||code==='CLOUD'||code==='LUNA'||code==='BLUSH'||code==='DOTTY')?code:'NBD');
 }
 function cleanOtherName(d){
   return d.replace(/^S[aả]n\s*ph[aẩ]m\s*ph[uụ]\s*ki[eệ]n\s*th[oờ]i\s*trang\s*,?\s*/i,'')
@@ -1616,7 +1635,7 @@ function classifyShopee(pages){
       else{put(B.MULTI,e,idx);logs.push({t:'multi',m:`${T}: MULTI (combo ${L.code} không có nhóm riêng)`});mc++;}
       return;
     }
-    const ck=nColor(L.colors[0]);
+    const ck=L.code==='DOTTY'?dotColor(L.colors[0]):nColor(L.colors[0]);
     // Size không thuộc danh sách size của SP (VD Blush 3XL, Gym3 L) → không đoán, đưa vào OTHER
     if(L.code!=='CB01'&&PICK_SIZES[skuProdKey(L.code)]&&!PICK_SIZES[skuProdKey(L.code)].includes(L.size)){put(B.OTHER,e,idx);logs.push({t:'warn',m:`${T}: OTHER — mã ${L.code} không có size "${L.size}"`});oc++;return;}
     const push=b=>{put(b,e,idx);logs.push({t:'ok',m:`${T}: ${L.code}/${ck||L.colors[0]}/${L.size}x${L.qty}${L.viaName?' · mã lấy từ tên SP':''}${L.viaAny?' · đọc tự do theo SKU':''}`});};
@@ -1627,6 +1646,7 @@ function classifyShopee(pages){
     else if(L.code==='CLOUD'&&ck&&B.CLOUD[ck]!==undefined)push(B.CLOUD[ck]);
     else if(L.code==='LUNA'&&ck&&B.LUNA[ck]!==undefined)push(B.LUNA[ck]);
     else if(L.code==='BLUSH'&&ck&&B.BLUSH[ck]!==undefined&&skuColorOk('BLUSH',L.colors[0]))push(B.BLUSH[ck]);
+    else if(L.code==='DOTTY'&&dotColor(L.colors[0]))push(B.DOTTY[dotColor(L.colors[0])]);
     else if(L.code==='CB01')push(B.CB01);
     else{put(B.OTHER,e,idx);logs.push({t:'warn',m:`${T}: OTHER — mã ${L.code} không có nhóm màu "${L.colors.join('+')}"`});oc++;}
   });
@@ -1637,7 +1657,7 @@ function classifyShopee(pages){
 
 function doSortShopee(B,tailMap){
   tailMap=tailMap||{};
-  const ORD=[{lb:'NBD Đen',g:B.NBD.BLACK},{lb:'NBD Da',g:B.NBD.DA},{lb:'NBD Combo',g:B.NBD.COMBO},{lb:'NB01 Đen',g:B.NB01.BLACK},{lb:'NB01 Da',g:B.NB01.DA},{lb:'NB01 Combo',g:B.NB01.COMBO},{lb:'JS01 Đen',g:B.JS01.BLACK},{lb:'JS01 Nâu',g:B.JS01.BROWN},{lb:'JS01 Da',g:B.JS01.DA},{lb:'GY3 Đen',g:B.GY3.BLACK},{lb:'GY3 Nâu',g:B.GY3.BROWN},{lb:'Cloud Đen',g:B.CLOUD.BLACK},{lb:'Cloud Nâu',g:B.CLOUD.BROWN},{lb:'Cloud Hồng',g:B.CLOUD.PINK},{lb:'Cloud Hồng Baby',g:B.CLOUD.BABYPINK},{lb:'Cloud Xanh',g:B.CLOUD.BLUE},{lb:'Cloud Vàng',g:B.CLOUD.YELLOW},{lb:'Cloud Tím',g:B.CLOUD.PURPLE},{lb:'Cloud Navy',g:B.CLOUD.NAVY},{lb:'Cloud Kem',g:B.CLOUD.CREAM},{lb:'Luna Xanh Navy',g:B.LUNA.NAVY},{lb:'Luna Xanh Blue',g:B.LUNA.BLUE},{lb:'Luna Xanh Rêu',g:B.LUNA.MOSS},{lb:'Luna Đen',g:B.LUNA.BLACK},{lb:'Luna Tím Mận',g:B.LUNA.PLUM},{lb:'Blush Xanh Baby',g:B.BLUSH.BABYBLUE},{lb:'Blush Xanh Mint',g:B.BLUSH.MINT},{lb:'Blush Đen',g:B.BLUSH.BLACK},{lb:'Blush Tím Mận',g:B.BLUSH.PLUM},{lb:'Blush Nâu Chocolate',g:B.BLUSH.BROWN},{lb:'CB01',g:B.CB01},{lb:'Multi',g:B.MULTI},{lb:'Other',g:B.OTHER}];
+  const ORD=[{lb:'NBD Đen',g:B.NBD.BLACK},{lb:'NBD Da',g:B.NBD.DA},{lb:'NBD Combo',g:B.NBD.COMBO},{lb:'NB01 Đen',g:B.NB01.BLACK},{lb:'NB01 Da',g:B.NB01.DA},{lb:'NB01 Combo',g:B.NB01.COMBO},{lb:'JS01 Đen',g:B.JS01.BLACK},{lb:'JS01 Nâu',g:B.JS01.BROWN},{lb:'JS01 Da',g:B.JS01.DA},{lb:'GY3 Đen',g:B.GY3.BLACK},{lb:'GY3 Nâu',g:B.GY3.BROWN},{lb:'Cloud Đen',g:B.CLOUD.BLACK},{lb:'Cloud Nâu',g:B.CLOUD.BROWN},{lb:'Cloud Hồng',g:B.CLOUD.PINK},{lb:'Cloud Hồng Baby',g:B.CLOUD.BABYPINK},{lb:'Cloud Xanh',g:B.CLOUD.BLUE},{lb:'Cloud Vàng',g:B.CLOUD.YELLOW},{lb:'Cloud Tím',g:B.CLOUD.PURPLE},{lb:'Cloud Navy',g:B.CLOUD.NAVY},{lb:'Cloud Kem',g:B.CLOUD.CREAM},{lb:'Luna Xanh Navy',g:B.LUNA.NAVY},{lb:'Luna Xanh Blue',g:B.LUNA.BLUE},{lb:'Luna Xanh Rêu',g:B.LUNA.MOSS},{lb:'Luna Đen',g:B.LUNA.BLACK},{lb:'Luna Tím Mận',g:B.LUNA.PLUM},{lb:'Blush Xanh Baby',g:B.BLUSH.BABYBLUE},{lb:'Blush Xanh Mint',g:B.BLUSH.MINT},{lb:'Blush Đen',g:B.BLUSH.BLACK},{lb:'Blush Tím Mận',g:B.BLUSH.PLUM},{lb:'Blush Nâu Chocolate',g:B.BLUSH.BROWN},...DOTTY_COLORS.map(c=>({lb:'Dotty '+c,g:B.DOTTY[c]})),{lb:'CB01',g:B.CB01},{lb:'Multi',g:B.MULTI},{lb:'Other',g:B.OTHER}];
   const idx=[],st={};
   for(const{lb,g}of ORD){const s=srtG(g);let n=0;s.forEach(x=>{const all=[x.idx,...(tailMap[x.idx]||[])];idx.push(...all);n+=all.length;});st[lb]=n;}
   return{idx,st};
@@ -1753,21 +1773,21 @@ function getTkOrderId(text){
 function getTkItems(raw){
   let t=raw.replace(/\u00A0/g,' ').replace(/Comb\s+o/gi,'Combo').replace(/\s+/g,' ').replace(/\b(XS|XL|M|S|L)\s*\/\s*(S|L|XXL|2XL)\b/gi,'$1/$2').trim();
   const res=[];let m;
-  const r0=new RegExp(`(Xanh\\s*Baby|Baby\\s*Blue|Tím\\s*Mận|Tim\\s*Mận|Đỏ\\s*Mận|Nâu\\s*Chocolate|Chocolate|Đen|Den|Nude|Nâu|Nau|Da|Be|Brown|Black|Skin|Hồng\\s*Baby|Hong\\s*Baby|Baby\\s*Pink|Kem|Cream|Hồng|Hong|Pink|Vàng|Vang|Yellow|Tím|Tim|Purple|Xanh\\s*Navy|Navy|Xanh\\s*Mint|Xanh\\s*Rêu|Xanh\\s*Reu|Xanh\\s*Blue|Xanh\\s*Dương|Mint|Đỏ\\s*Đô|Đỏ|Burgundy|Xanh|Blue)[^,\\n]{0,20},\\s*${SZP}\\s+(NBD|NB01|GY3|CB01|JS01|CLOUD|LUNA|BLUSH)\\s+(\\d+)`,'gi');
+  const r0=new RegExp(`(${DOT_COLRE}|Xanh\\s*Baby|Baby\\s*Blue|Tím\\s*Mận|Tim\\s*Mận|Đỏ\\s*Mận|Nâu\\s*Chocolate|Chocolate|Đen|Den|Nude|Nâu|Nau|Da|Be|Brown|Black|Skin|Hồng\\s*Baby|Hong\\s*Baby|Baby\\s*Pink|Kem|Cream|Hồng|Hong|Pink|Vàng|Vang|Yellow|Tím|Tim|Purple|Xanh\\s*Navy|Navy|Xanh\\s*Mint|Xanh\\s*Rêu|Xanh\\s*Reu|Xanh\\s*Blue|Xanh\\s*Dương|Mint|Đỏ\\s*Đô|Đỏ|Burgundy|Xanh|Blue)[^,\\n]{0,20},\\s*${SZP}\\s+(NBD|NB01|GY3|CB01|JS01|CLOUD|LUNA|BLUSH|DOTTY)\\s+(\\d+)`,'gi');
   while((m=r0.exec(t))!==null){const color=m[1].trim(),size=nSize(m[2]),code=m[3].toUpperCase(),qty=parseInt(m[4]);if(size&&qty>0&&!res.some(r=>r.code===code&&r.size===size&&pColor(r.color)===pColor(color)))res.push({code,color,size,qty});}
   // Thứ tự ĐẢO "Size, Màu CODE qty" (VD Bodysuit "M, Đen JS01 1" — TikTok đặt option size trước màu)
-  const r0b=new RegExp(`${SZP}\\s*,\\s*(Xanh\\s*Baby|Baby\\s*Blue|Tím\\s*Mận|Tim\\s*Mận|Đỏ\\s*Mận|Nâu\\s*Chocolate|Chocolate|Đen|Den|Nude|Nâu|Nau|Da|Be|Brown|Black|Skin|Hồng\\s*Baby|Hong\\s*Baby|Baby\\s*Pink|Kem|Cream|Hồng|Hong|Pink|Vàng|Vang|Yellow|Tím|Tim|Purple|Xanh\\s*Navy|Navy|Xanh\\s*Mint|Xanh\\s*Rêu|Xanh\\s*Reu|Xanh\\s*Blue|Xanh\\s*Dương|Mint|Đỏ\\s*Đô|Đỏ|Burgundy|Xanh|Blue)\\s+(NBD|NB01|GY3|CB01|JS01|CLOUD|LUNA|BLUSH)\\s+(\\d+)`,'gi');
+  const r0b=new RegExp(`${SZP}\\s*,\\s*(${DOT_COLRE}|Xanh\\s*Baby|Baby\\s*Blue|Tím\\s*Mận|Tim\\s*Mận|Đỏ\\s*Mận|Nâu\\s*Chocolate|Chocolate|Đen|Den|Nude|Nâu|Nau|Da|Be|Brown|Black|Skin|Hồng\\s*Baby|Hong\\s*Baby|Baby\\s*Pink|Kem|Cream|Hồng|Hong|Pink|Vàng|Vang|Yellow|Tím|Tim|Purple|Xanh\\s*Navy|Navy|Xanh\\s*Mint|Xanh\\s*Rêu|Xanh\\s*Reu|Xanh\\s*Blue|Xanh\\s*Dương|Mint|Đỏ\\s*Đô|Đỏ|Burgundy|Xanh|Blue)\\s+(NBD|NB01|GY3|CB01|JS01|CLOUD|LUNA|BLUSH|DOTTY)\\s+(\\d+)`,'gi');
   while((m=r0b.exec(t))!==null){const size=nSize(m[1]),color=m[2].trim(),code=m[3].toUpperCase(),qty=parseInt(m[4]);if(size&&qty>0&&!res.some(r=>r.code===code&&r.size===size&&pColor(r.color)===pColor(color)))res.push({code,color,size,qty});}
   if(res.length)return res;
-  const r1=new RegExp(`\\b(NBD|NB01|GY3|CB01|JS01|CLOUD|LUNA|BLUSH)\\s+([^,]{1,30}?),\\s*${SZP}(?![A-Za-z0-9/])(?:\\s*[x×]\\s*(\\d+)|\\s*,?\\s*(?:SL|Qty)\\s*:?\\s*(\\d+))?`,'gi');
+  const r1=new RegExp(`\\b(NBD|NB01|GY3|CB01|JS01|CLOUD|LUNA|BLUSH|DOTTY)\\s+([^,]{1,30}?),\\s*${SZP}(?![A-Za-z0-9/])(?:\\s*[x×]\\s*(\\d+)|\\s*,?\\s*(?:SL|Qty)\\s*:?\\s*(\\d+))?`,'gi');
   while((m=r1.exec(t))!==null){const code=m[1].toUpperCase(),color=m[2].trim(),size=nSize(m[3]),qty=parseInt(m[4]||m[5]||'1');if(size&&qty>0&&!res.some(r=>r.code===code&&r.size===size&&pColor(r.color)===pColor(color)))res.push({code,color,size,qty});}
   // Fallback cuối: token có thể bị pdf.js tách rời (VD "M, Đen" xa "JS01").
   // Tìm CODE + cặp (màu,size) ở BẤT KỲ vị trí, BẤT KỲ thứ tự — chỉ chạy khi các mẫu trên trượt.
   if(!res.length){
-    const codeM=t.match(/\b(JS01|NB01|NBD|GY3|CB01|CLOUD|LUNA|BLUSH)\b/i);
+    const codeM=t.match(/\b(JS01|NB01|NBD|GY3|CB01|CLOUD|LUNA|BLUSH|DOTTY)\b/i);
     if(codeM){
       const code=codeM[1].toUpperCase();
-      const COL='(Xanh\\s*Baby|Baby\\s*Blue|Tím\\s*Mận|Tim\\s*Mận|Đỏ\\s*Mận|Nâu\\s*Chocolate|Chocolate|Đen|Den|Nude|Nâu|Nau|Da|Be|Brown|Black|Skin|Hồng\\s*Baby|Hong\\s*Baby|Baby\\s*Pink|Kem|Cream|Hồng|Hong|Pink|Vàng|Vang|Yellow|Tím|Tim|Purple|Xanh\\s*Navy|Navy|Xanh\\s*Mint|Xanh\\s*Rêu|Xanh\\s*Reu|Xanh\\s*Blue|Xanh\\s*Dương|Mint|Đỏ\\s*Đô|Đỏ|Burgundy|Xanh|Blue)';
+      const COL='('+DOT_COLRE+'|Xanh\\s*Baby|Baby\\s*Blue|Tím\\s*Mận|Tim\\s*Mận|Đỏ\\s*Mận|Nâu\\s*Chocolate|Chocolate|Đen|Den|Nude|Nâu|Nau|Da|Be|Brown|Black|Skin|Hồng\\s*Baby|Hong\\s*Baby|Baby\\s*Pink|Kem|Cream|Hồng|Hong|Pink|Vàng|Vang|Yellow|Tím|Tim|Purple|Xanh\\s*Navy|Navy|Xanh\\s*Mint|Xanh\\s*Rêu|Xanh\\s*Reu|Xanh\\s*Blue|Xanh\\s*Dương|Mint|Đỏ\\s*Đô|Đỏ|Burgundy|Xanh|Blue)';
       let color,size,cs;
       if((cs=t.match(new RegExp(`${COL}\\s*,\\s*${SZP}(?![A-Za-z0-9/])`,'i')))){color=cs[1];size=nSize(cs[2]);}       // "Màu, Size"
       else if((cs=t.match(new RegExp(`${SZP}\\s*,\\s*${COL}`,'i')))){size=nSize(cs[1]);color=cs[2];}   // "Size, Màu"
@@ -1784,7 +1804,7 @@ function getTkItems(raw){
 // xếp vào đúng cột theo vị trí tiêu đề cột; mỗi dòng hàng được neo bởi con số ở cột Qty.
 // Nhận diện mã: ưu tiên Seller SKU; nếu trống thì chỉ nhận khi TÊN SP có chứa đúng mã (VD "… CLOUD …").
 // Không khớp → OTHER (ghi rõ Seller SKU + phân loại), không đoán.
-const TK_CODES=['NBD','NB01','GY3','JS01','CB01','CLOUD','LUNA','BLUSH'];
+const TK_CODES=['NBD','NB01','GY3','JS01','CB01','CLOUD','LUNA','BLUSH','DOTTY'];
 // Gom các mảnh chữ cùng hàng ngang (cùng y) thành dòng — chịu được việc pdf.js tách/gộp mảnh khác nhau
 function tkLines(items,tol){
   tol=tol||2.5;const L=[];
@@ -1905,7 +1925,7 @@ function classifyTiktok(groups){
     const nLines=g.items?(g.rows||[]).length:items.length;
     const multi=(tq>=2)||nLines>=2||items.length>=2&&!items.every(i=>i.combo)||items.some(i=>i.qty>=2)||slCount>=2;
     if(multi){B.MULTI.push(mkE(items[0].size));logs.push({t:'multi',m:`${label}: MULTI`});mc++;return;}
-    const it=items[0],ck=nColor(it.color),e=mkE(it.size);
+    const it=items[0],ck=it.code==='DOTTY'?dotColor(it.color):nColor(it.color),e=mkE(it.size);
     {const pk=skuProdKey(it.code),ps=PICK_SIZES[pk];if(it.code!=='CB01'&&ps&&!ps.includes(pSize(it.size,pk))){B.OTHER.push(e);logs.push({t:'warn',m:`${label}: OTHER — mã ${it.code} không có size "${it.size}"`});oc++;return;}}
     const push=b=>{b.push(e);logs.push({t:'ok',m:`${label}: ${it.code}/${ck||it.color}/${it.size}`});};
     if(items.every(i=>i.combo&&i.code===it.code)&&B[it.code]&&B[it.code].COMBO){
@@ -1918,6 +1938,7 @@ function classifyTiktok(groups){
     else if(it.code==='CLOUD'&&ck&&B.CLOUD[ck]!==undefined)push(B.CLOUD[ck]);
     else if(it.code==='LUNA'&&ck&&B.LUNA[ck]!==undefined)push(B.LUNA[ck]);
     else if(it.code==='BLUSH'&&ck&&B.BLUSH[ck]!==undefined&&skuColorOk('BLUSH',it.color))push(B.BLUSH[ck]);
+    else if(it.code==='DOTTY'&&dotColor(it.color))push(B.DOTTY[dotColor(it.color)]);
     else if(it.code==='CB01')push(B.CB01);
     else{B.OTHER.push(e);logs.push({t:'warn',m:`${label}: OTHER${it.why?` — ${it.why}: "${it.raw||''}"${it.seller?` [${it.seller}]`:''}`:''}`});oc++;}
   });
@@ -1925,7 +1946,7 @@ function classifyTiktok(groups){
   return{B,logs};
 }
 function doSortTiktok(B){
-  const ORD=[{lb:'NBD Đen',g:B.NBD.BLACK},{lb:'NBD Da',g:B.NBD.DA},{lb:'NBD Combo',g:B.NBD.COMBO},{lb:'NB01 Đen',g:B.NB01.BLACK},{lb:'NB01 Da',g:B.NB01.DA},{lb:'NB01 Combo',g:B.NB01.COMBO},{lb:'JS01 Đen',g:B.JS01.BLACK},{lb:'JS01 Nâu',g:B.JS01.BROWN},{lb:'JS01 Da',g:B.JS01.DA},{lb:'GY3 Đen',g:B.GY3.BLACK},{lb:'GY3 Nâu',g:B.GY3.BROWN},{lb:'Cloud Đen',g:B.CLOUD.BLACK},{lb:'Cloud Nâu',g:B.CLOUD.BROWN},{lb:'Cloud Hồng',g:B.CLOUD.PINK},{lb:'Cloud Hồng Baby',g:B.CLOUD.BABYPINK},{lb:'Cloud Xanh',g:B.CLOUD.BLUE},{lb:'Cloud Vàng',g:B.CLOUD.YELLOW},{lb:'Cloud Tím',g:B.CLOUD.PURPLE},{lb:'Cloud Navy',g:B.CLOUD.NAVY},{lb:'Cloud Kem',g:B.CLOUD.CREAM},{lb:'Luna Xanh Navy',g:B.LUNA.NAVY},{lb:'Luna Xanh Blue',g:B.LUNA.BLUE},{lb:'Luna Xanh Rêu',g:B.LUNA.MOSS},{lb:'Luna Đen',g:B.LUNA.BLACK},{lb:'Luna Tím Mận',g:B.LUNA.PLUM},{lb:'Blush Xanh Baby',g:B.BLUSH.BABYBLUE},{lb:'Blush Xanh Mint',g:B.BLUSH.MINT},{lb:'Blush Đen',g:B.BLUSH.BLACK},{lb:'Blush Tím Mận',g:B.BLUSH.PLUM},{lb:'Blush Nâu Chocolate',g:B.BLUSH.BROWN},{lb:'CB01',g:B.CB01},{lb:'Multi',g:B.MULTI},{lb:'Other',g:B.OTHER}];
+  const ORD=[{lb:'NBD Đen',g:B.NBD.BLACK},{lb:'NBD Da',g:B.NBD.DA},{lb:'NBD Combo',g:B.NBD.COMBO},{lb:'NB01 Đen',g:B.NB01.BLACK},{lb:'NB01 Da',g:B.NB01.DA},{lb:'NB01 Combo',g:B.NB01.COMBO},{lb:'JS01 Đen',g:B.JS01.BLACK},{lb:'JS01 Nâu',g:B.JS01.BROWN},{lb:'JS01 Da',g:B.JS01.DA},{lb:'GY3 Đen',g:B.GY3.BLACK},{lb:'GY3 Nâu',g:B.GY3.BROWN},{lb:'Cloud Đen',g:B.CLOUD.BLACK},{lb:'Cloud Nâu',g:B.CLOUD.BROWN},{lb:'Cloud Hồng',g:B.CLOUD.PINK},{lb:'Cloud Hồng Baby',g:B.CLOUD.BABYPINK},{lb:'Cloud Xanh',g:B.CLOUD.BLUE},{lb:'Cloud Vàng',g:B.CLOUD.YELLOW},{lb:'Cloud Tím',g:B.CLOUD.PURPLE},{lb:'Cloud Navy',g:B.CLOUD.NAVY},{lb:'Cloud Kem',g:B.CLOUD.CREAM},{lb:'Luna Xanh Navy',g:B.LUNA.NAVY},{lb:'Luna Xanh Blue',g:B.LUNA.BLUE},{lb:'Luna Xanh Rêu',g:B.LUNA.MOSS},{lb:'Luna Đen',g:B.LUNA.BLACK},{lb:'Luna Tím Mận',g:B.LUNA.PLUM},{lb:'Blush Xanh Baby',g:B.BLUSH.BABYBLUE},{lb:'Blush Xanh Mint',g:B.BLUSH.MINT},{lb:'Blush Đen',g:B.BLUSH.BLACK},{lb:'Blush Tím Mận',g:B.BLUSH.PLUM},{lb:'Blush Nâu Chocolate',g:B.BLUSH.BROWN},...DOTTY_COLORS.map(c=>({lb:'Dotty '+c,g:B.DOTTY[c]})),{lb:'CB01',g:B.CB01},{lb:'Multi',g:B.MULTI},{lb:'Other',g:B.OTHER}];
   const idx=[],st={};
   for(const{lb,g}of ORD){const sorted=[...g].sort((a,b)=>szR(a.size)-szR(b.size));for(const e of sorted)idx.push(...(e.indices||[e.idx]));st[lb]=sorted.length;}
   return{idx,st};
@@ -1940,7 +1961,7 @@ async function buildSortedPdf(srcBuf,pageIndices){
 function pSize(raw,prod){
   const s=(raw||'').toUpperCase().replace(/\s/g,'');
   // GY3, JS01, CLOUD dùng size S, M, L riêng
-  if(prod==='GY3'||prod==='JS01'||prod==='CLOUD'||prod==='LUNA'||prod==='BLUSH'){
+  if(prod==='GY3'||prod==='JS01'||prod==='CLOUD'||prod==='LUNA'||prod==='BLUSH'||prod==='DOTTY'){
     if(s==='S'||s==='XS') return 'S';
     if(s==='M') return 'M';
     if(s==='L') return 'L';
@@ -1981,7 +2002,7 @@ function pColor(raw){
   return raw;
 }
 function initPickInv(){
-  const inv={NBD:{},NB01:{},JS01:{},GY3:{},CLOUD:{},LUNA:{},BLUSH:{},OTHER:{}};
+  const inv={NBD:{},NB01:{},JS01:{},GY3:{},CLOUD:{},LUNA:{},BLUSH:{},DOTTY:{},OTHER:{}};
   for(const[p,colors]of Object.entries(PICK_COLORS)){
     for(const c of colors){inv[p][c]={};for(const s of PICK_SIZES[p])inv[p][c][s]=0;}
   }
@@ -1990,7 +2011,7 @@ function initPickInv(){
 function addPickItem(inv,code,rawColor,rawSize,qty){
   const col=pColor(rawColor);qty=qty||1;
   const addTo=(prod,colArg)=>{
-    const col=colArg||pColor(rawColor);
+    const col=colArg||(prod==='DOTTY'?(dotColor(rawColor)||pColor(rawColor)):pColor(rawColor));
     const sz=pSize(rawSize,prod);
     const colors=PICK_COLORS[prod],sizes=PICK_SIZES[prod];
     const ca=(PICK_COLOR_ALIAS[prod]||{})[col]||col;
@@ -2012,6 +2033,7 @@ function addPickItem(inv,code,rawColor,rawSize,qty){
   else if(code==='CLOUD') addTo('CLOUD');
   else if(code==='LUNA') addTo('LUNA');
   else if(code==='BLUSH') addTo('BLUSH');
+  else if(code==='DOTTY') addTo('DOTTY');
   else{const sz=pSize(rawSize,'OTHER');const k=`${code||'?'}·${col}·${sz}`;inv.OTHER[k]=(inv.OTHER[k]||0)+qty;}
 }
 function buildPickFromPages(pages){
@@ -2086,7 +2108,7 @@ function buildPickFromGroups(groups){
 function getGHNItems(raw){
   const t=(raw||'').replace(/\u00A0/g,' ').replace(/\s+/g,' ').normalize('NFC');
   const res=[];let m;
-  const re=new RegExp(`\\b(NBD|NB01|JS01|GY3|CB01|CLOUD|LUNA|BLUSH)\\s+([A-Za-zÀ-ỹ+ ]{1,25}?)\\s*${SZP}\\s*:\\s*(\\d+)`,'gi');
+  const re=new RegExp(`\\b(NBD|NB01|JS01|GY3|CB01|CLOUD|LUNA|BLUSH|DOTTY)\\s+([A-Za-zÀ-ỹ+\\-–— ]{1,30}?)\\s*${SZP}\\s*:\\s*(\\d+)`,'gi');
   while((m=re.exec(t))!==null){
     const code=m[1].toUpperCase();let colorRaw=(m[2]||'').trim();const size=nSize(m[3]);const qty=parseInt(m[4])||1;
     if(!size||qty<=0)continue;
@@ -2190,7 +2212,8 @@ async function showPickTable(){
     renderPickTable('GY3','Jumpsuit — GY3','ph-gy3')+
     renderPickTable('CLOUD','Cloud — CLOUD','ph-cloud')+
     renderPickTable('LUNA','Luna — LUNA','ph-luna')+
-    renderPickTable('BLUSH','Blush — BLUSH','ph-blush');
+    renderPickTable('BLUSH','Blush — BLUSH','ph-blush')+
+    renderPickTable('DOTTY','Dotty Girl Set — DOTTY','ph-dotty');
   const other=PICK_INV.OTHER,otherKeys=Object.keys(other).filter(k=>other[k]>0);
   // Luôn xoá danh sách cũ trước — tránh còn sót "Sản phẩm khác" của file lần trước
   document.getElementById('pickOther').style.display='none';
@@ -2448,10 +2471,10 @@ function renderHtTable(fileCount,totalPages,unread){
   const el=document.getElementById('htContent');if(!el)return;
   const btn=document.getElementById('htWriteBtn');
   if(!HT_INV){el.innerHTML='';if(btn)btn.disabled=true;return;}
-  const NAMES={NBD:'Quần NB Dài',NB01:'Quần NB Lót',JS01:'Bodysuit',GY3:'Gym3',CLOUD:'Cloud',LUNA:'Luna',BLUSH:'Blush'};
+  const NAMES={NBD:'Quần NB Dài',NB01:'Quần NB Lót',JS01:'Bodysuit',GY3:'Gym3',CLOUD:'Cloud',LUNA:'Luna',BLUSH:'Blush',DOTTY:'Dotty Girl Set'};
   const chip=(t)=>`<span style="display:inline-block;background:var(--cream);border:1px solid #e8d9c8;border-radius:6px;padding:3px 8px;margin:2px;font-size:11px">${t}</span>`;
   let total=0,rowsHtml='';
-  ['NBD','NB01','JS01','GY3','CLOUD','LUNA','BLUSH'].forEach(prod=>{
+  ['NBD','NB01','JS01','GY3','CLOUD','LUNA','BLUSH','DOTTY'].forEach(prod=>{
     const colors=PICK_COLORS[prod],sizes=PICK_SIZES[prod];let cells='';
     colors.forEach(c=>sizes.forEach(s=>{const v=(HT_INV[prod][c]||{})[s]||0;if(v>0){cells+=chip(`<b>${c} ${s}</b> ×${v}`);total+=v;}}));
     if(cells)rowsHtml+=`<div style="margin-bottom:8px"><div style="font-size:10px;font-weight:700;color:var(--brown);font-family:var(--f-head);margin-bottom:3px">${NAMES[prod]} — ${prod}</div>${cells}</div>`;
@@ -2492,11 +2515,11 @@ function addManualRow(){
   renderManualRows();
 }
 function renderManualRows(){
-  const prodOpts=[['NBD','Quần NB Dài'],['NB01','Quần NB Lót'],['JS01','Bodysuit'],['GY3','Gym3'],['CLOUD','Cloud'],['LUNA','Luna'],['BLUSH','Blush']];
+  const prodOpts=[['NBD','Quần NB Dài'],['NB01','Quần NB Lót'],['JS01','Bodysuit'],['GY3','Gym3'],['CLOUD','Cloud'],['LUNA','Luna'],['BLUSH','Blush'],['DOTTY','Dotty Girl Set']];
   document.getElementById('manualRows').innerHTML=manualRows.map((r,i)=>`
     <div class="manual-grid" style="margin-bottom:6px">
       <div><div class="manual-lbl">Sản phẩm</div><select onchange="manualRows[${i}].prod=this.value">${prodOpts.map(([v,l])=>`<option value="${v}"${r.prod===v?' selected':''}>${l}</option>`).join('')}</select></div>
-      <div><div class="manual-lbl">Màu</div><select onchange="manualRows[${i}].color=this.value"><option>Đen</option><option>Nude</option><option>Nâu</option><option>Da</option><option>Hồng</option><option>Hồng Baby</option><option>Xanh</option><option>Vàng</option><option>Tím</option><option>Xanh Navy</option><option>Kem</option><option>Xanh Blue</option><option>Xanh Rêu</option><option>Xanh Mint</option><option>Xanh Baby</option><option>Tím Mận</option><option>Nâu Chocolate</option></select></div>
+      <div><div class="manual-lbl">Màu</div><select onchange="manualRows[${i}].color=this.value"><option>Đen</option><option>Nude</option><option>Nâu</option><option>Da</option><option>Hồng</option><option>Hồng Baby</option><option>Xanh</option><option>Vàng</option><option>Tím</option><option>Xanh Navy</option><option>Kem</option><option>Xanh Blue</option><option>Xanh Rêu</option><option>Xanh Mint</option><option>Xanh Baby</option><option>Tím Mận</option><option>Nâu Chocolate</option>${DOTTY_COLORS.map(c=>`<option>${c}</option>`).join('')}</select></div>
       <div><div class="manual-lbl">Size</div><select onchange="manualRows[${i}].size=this.value"><option>XS/S</option><option>M/L</option><option>XL/2XL</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option><option>5XL</option><option>6XL</option></select></div>
       <div><div class="manual-lbl">SL</div><input type="number" value="${r.qty}" min="1" style="width:100%;padding:7px 9px;border:1px solid rgba(220,198,170,.6);border-radius:7px;font-size:12px" onchange="manualRows[${i}].qty=parseInt(this.value)||1"></div>
       <div style="padding-bottom:0;display:flex;align-items:flex-end"><button class="btn btn-ghost" onclick="manualRows.splice(${i},1);renderManualRows()" style="font-size:11px;padding:7px 10px">✕</button></div>
@@ -2541,7 +2564,7 @@ function setPlatform(p){
   const badge=document.getElementById('modeBadge');badge.className='mode-badge'+(suf?' '+suf:'');
   document.getElementById('modeDot').className='mode-dot'+(suf?' '+suf:'');
   document.getElementById('modeTxt').className='mode-txt'+(suf?' '+suf:'');
-  document.getElementById('modeTxt').textContent=isTk?'Chế độ: TikTok V2 · NBD/NB01/GY3/JS01/CLOUD/LUNA/BLUSH':(isPl?'Chế độ: Picking List (đọc theo toạ độ cột SKU/Seller SKU/Qty/Order ID) · không tạo lại PDF sort':'Chế độ: Shopee · NBD/NB01/GY3/JS01/CLOUD/LUNA/BLUSH');
+  document.getElementById('modeTxt').textContent=isTk?'Chế độ: TikTok V2 · NBD/NB01/GY3/JS01/CLOUD/LUNA/BLUSH/DOTTY':(isPl?'Chế độ: Picking List (đọc theo toạ độ cột SKU/Seller SKU/Qty/Order ID) · không tạo lại PDF sort':'Chế độ: Shopee · NBD/NB01/GY3/JS01/CLOUD/LUNA/BLUSH/DOTTY');
   document.getElementById('dropZone').className='drop'+(suf?' '+suf:'');
   document.getElementById('dropTitle').textContent=isTk?'Bấm vào đây để chọn File TikTok':(isPl?'Bấm vào đây để chọn File Picking List':'Bấm vào đây để chọn File Shopee');
   document.getElementById('btnRun').className='btn-run'+(suf?' '+suf:'');
@@ -2587,7 +2610,7 @@ async function run(){
       document.getElementById('btnShopee').className='plat-btn'+(suf===''?' active-shopee':'');
       document.getElementById('btnTiktok').className='plat-btn'+(isTk?' active-tiktok':'');
       document.getElementById('btnPicklist').className='plat-btn'+(isPl?' active-picklist':'');
-      const mt=document.getElementById('modeTxt');if(mt)mt.textContent=isTk?'Chế độ: TikTok V2 · NBD/NB01/GY3/JS01/CLOUD/LUNA/BLUSH':(isPl?'Chế độ: Picking List (đọc theo toạ độ cột) · không tạo lại PDF sort':'Chế độ: Shopee · NBD/NB01/GY3/JS01/CLOUD/LUNA/BLUSH');
+      const mt=document.getElementById('modeTxt');if(mt)mt.textContent=isTk?'Chế độ: TikTok V2 · NBD/NB01/GY3/JS01/CLOUD/LUNA/BLUSH/DOTTY':(isPl?'Chế độ: Picking List (đọc theo toạ độ cột) · không tạo lại PDF sort':'Chế độ: Shopee · NBD/NB01/GY3/JS01/CLOUD/LUNA/BLUSH/DOTTY');
     }
     if(PLAT==='picklist'){
       const r=await runPickingList(buf,F.name);
@@ -2706,11 +2729,12 @@ function findHeaderX(items){
 }
 function pickListCode(sellerSku,name){
   const s=(sellerSku||'').toUpperCase().trim();
-  if(['NBD','NB01','GY3','JS01','CB01','CLOUD','LUNA','BLUSH'].includes(s))return s;
+  if(['NBD','NB01','GY3','JS01','CB01','CLOUD','LUNA','BLUSH','DOTTY'].includes(s))return s;
   const n=name||'';
   if(/\bCLOUD\b/i.test(n))return'CLOUD';
   if(/\bLUNA\b/i.test(n))return'LUNA';
   if(/\bBLUSH\b/i.test(n))return'BLUSH';
+  if(/\bDOTTY\b/i.test(n))return'DOTTY';
   if(/\bGY3\b/i.test(n))return'GY3';
   if(/\bJS01\b/i.test(n))return'JS01';
   if(/\bNB01\b/i.test(n))return'NB01';
@@ -2784,7 +2808,7 @@ async function runPickingList(buf,fname){
   products.forEach(p=>{
     p.variations.forEach(v=>{
       const code=pickListCode(v.seller,p.name);
-      const cs=v.sku.match(/^(?:\d+\s*c\s+)?([A-Za-zÀ-ỹ]+(?:\s+[A-Za-zÀ-ỹ]+)?)\s*,\s*(.+)$/i);
+      const cs=code==='DOTTY'?null:v.sku.match(/^(?:\d+\s*c\s+)?([A-Za-zÀ-ỹ]+(?:\s+[A-Za-zÀ-ỹ]+)?)\s*,\s*(.+)$/i);
       // Đã biết mã nhưng phân loại ghi khác mẫu "Màu, Size" → đọc tổng quát theo SKU (chỉ nhận khi rõ ràng, 1 màu)
       if(code&&!cs){
         const a=skuParseAny(v.sku,code);
@@ -2825,7 +2849,7 @@ function clearUI(){document.getElementById('logBd').innerHTML='';document.getEle
 const PFX={ok:'✓',error:'✗',warn:'⚠',multi:'◈',info:'·',debug:'→'};
 const CLS={ok:'lg-ok',error:'lg-err',warn:'lg-warn',multi:'lg-multi',info:'lg-info',debug:'lg-debug'};
 function lg(type,msg){const bd=document.getElementById('logBd');const ln=document.createElement('div');ln.className=`log-ln ${CLS[type]||'lg-info'}`;ln.innerHTML=`<span class="log-px">${PFX[type]||'·'}</span><span>${msg}</span>`;bd.appendChild(ln);bd.scrollTop=bd.scrollHeight;document.getElementById('logCt').textContent=bd.querySelectorAll('.log-ln').length+' dòng';}
-const BBG={'NBD Đen':'#2A211C','NBD Da':'#7a4530','NBD Combo':'#3d2a1c','NB01 Đen':'#1e1814','NB01 Da':'#6b3824','JS01 Đen':'#5B4636','JS01 Nâu':'#4a3020','JS01 Da':'#8a6040','GY3 Đen':'#1e2030','GY3 Nâu':'#5B4636','Cloud Đen':'#2a2035','Cloud Nâu':'#4a3020','Cloud Hồng':'#8a4a68','Cloud Xanh':'#2a4a68','Cloud Vàng':'#8a6a1a','Cloud Tím':'#5b3d8a','Cloud Navy':'#1a2540','Cloud Hồng Baby':'#b0708e','Cloud Kem':'#8a7550','Luna Xanh Navy':'#1a2540','Luna Xanh Blue':'#2a5a8a','Luna Xanh Rêu':'#4a5a2a','Luna Đen':'#2A211C','Luna Tím Mận':'#5e2a63','Blush Xanh Baby':'#6d93b3','Blush Xanh Mint':'#3d8a78','Blush Đen':'#2A211C','Blush Tím Mận':'#5e2a63','Blush Nâu Chocolate':'#4a2a18','CB01':'#2a4030','Multi':'#3d2a50','Other':'#4a4540'};
+const BBG={'NBD Đen':'#2A211C','NBD Da':'#7a4530','NBD Combo':'#3d2a1c','NB01 Đen':'#1e1814','NB01 Da':'#6b3824','JS01 Đen':'#5B4636','JS01 Nâu':'#4a3020','JS01 Da':'#8a6040','GY3 Đen':'#1e2030','GY3 Nâu':'#5B4636','Cloud Đen':'#2a2035','Cloud Nâu':'#4a3020','Cloud Hồng':'#8a4a68','Cloud Xanh':'#2a4a68','Cloud Vàng':'#8a6a1a','Cloud Tím':'#5b3d8a','Cloud Navy':'#1a2540','Cloud Hồng Baby':'#b0708e','Cloud Kem':'#8a7550','Luna Xanh Navy':'#1a2540','Luna Xanh Blue':'#2a5a8a','Luna Xanh Rêu':'#4a5a2a','Luna Đen':'#2A211C','Luna Tím Mận':'#5e2a63','Blush Xanh Baby':'#6d93b3','Blush Xanh Mint':'#3d8a78','Blush Đen':'#2A211C','Blush Tím Mận':'#5e2a63','Blush Nâu Chocolate':'#4a2a18','Dotty Vàng Kem – Nâu Socola':'#8a6a3a','Dotty Trắng – Đen Chấm Bi':'#3a3430','Dotty Xanh Baby – Xanh Navy':'#2c4a6e','Dotty Hồng Baby – Tím Mận':'#7a3a62','CB01':'#2a4030','Multi':'#3d2a50','Other':'#4a4540'};
 function showStats(st,total){
   const grid=document.getElementById('statsGrid');grid.innerHTML='';let sum=0;
   for(const[k,v]of Object.entries(st)){sum+=v;const c=document.createElement('div');c.className='sc'+(v>0?' hi':'');if(v>0)c.style.background=BBG[k]||'#5B4636';c.innerHTML=`<div class="sc-n">${v}</div><div class="sc-l">${k}</div>`;grid.appendChild(c);}
@@ -2856,6 +2880,9 @@ const ORD_PRODS=[
   {key:'BLH',name:'Blush',code:'BLUSH',dot:'#a8546a',
    colors:['XANH BABY','XANH MINT','ĐEN','TÍM MẬN','NÂU CHOCOLATE'],sizes:['S','M','L','XL'],
    clrBg:{'XANH BABY':'#6d93b3','XANH MINT':'#3d8a78',ĐEN:'#2A211C','TÍM MẬN':'#5e2a63','NÂU CHOCOLATE':'#4a2a18'},clrFg:{'XANH BABY':'#e6f1fa','XANH MINT':'#d8f5ec',ĐEN:'#DCC6AA','TÍM MẬN':'#ecd2f0','NÂU CHOCOLATE':'#e0b894'}},
+  {key:'DOT',name:'Dotty Girl Set',code:'DOTTY',dot:'#c4913a',
+   colors:['VÀNG KEM – NÂU SOCOLA','TRẮNG – ĐEN CHẤM BI','XANH BABY – XANH NAVY','HỒNG BABY – TÍM MẬN'],sizes:['S','M','L','XL'],
+   clrBg:{'VÀNG KEM – NÂU SOCOLA':'#8a6a3a','TRẮNG – ĐEN CHẤM BI':'#3a3430','XANH BABY – XANH NAVY':'#2c4a6e','HỒNG BABY – TÍM MẬN':'#7a3a62'},clrFg:{'VÀNG KEM – NÂU SOCOLA':'#f5e6c0','TRẮNG – ĐEN CHẤM BI':'#f4efe8','XANH BABY – XANH NAVY':'#d6e6f5','HỒNG BABY – TÍM MẬN':'#fde0ec'}},
 ];
 let ORD_DATA=[];
 let curLotProd=null;
@@ -3170,7 +3197,7 @@ async function updateLotStatus(prod,dotName,newStatus){
 
 async function loadOrd(){await loadOrdLots();}
 // ═══ KIỂM KHO ════════════════════════════════════════════════════
-const KHO_CFG={QNB:{name:'Quần Nịt Bụng',colors:['ĐEN','Da'],sizes:['XS/S','M/L','XL/2XL','3XL','4XL','5XL','6XL']},NBL:{name:'Quần NB Lót',colors:['ĐEN','Da'],sizes:['XS/S','M/L','XL/2XL','3XL','4XL','5XL','6XL']},BSL:{name:'Bodysuite Lót',colors:['ĐEN','NÂU','DA'],sizes:['S','M','L','XL','2XL','3XL']},GY3:{name:'Gym3',colors:['ĐEN','NÂU'],sizes:['S','M']},CLD:{name:'Cloud',colors:['ĐEN','NÂU','HỒNG','HỒNG BABY','XANH','VÀNG','TÍM','XANH NAVY','KEM'],sizes:['S','M','L','XL']},LUN:{name:'Luna',colors:['XANH NAVY','XANH BLUE','XANH RÊU','ĐEN','TÍM MẬN'],sizes:['S','M','L','XL']},BLH:{name:'Blush',colors:['XANH BABY','XANH MINT','ĐEN','TÍM MẬN','NÂU CHOCOLATE'],sizes:['S','M','L','XL']}};
+const KHO_CFG={QNB:{name:'Quần Nịt Bụng',colors:['ĐEN','Da'],sizes:['XS/S','M/L','XL/2XL','3XL','4XL','5XL','6XL']},NBL:{name:'Quần NB Lót',colors:['ĐEN','Da'],sizes:['XS/S','M/L','XL/2XL','3XL','4XL','5XL','6XL']},BSL:{name:'Bodysuite Lót',colors:['ĐEN','NÂU','DA'],sizes:['S','M','L','XL','2XL','3XL']},GY3:{name:'Gym3',colors:['ĐEN','NÂU'],sizes:['S','M']},CLD:{name:'Cloud',colors:['ĐEN','NÂU','HỒNG','HỒNG BABY','XANH','VÀNG','TÍM','XANH NAVY','KEM'],sizes:['S','M','L','XL']},LUN:{name:'Luna',colors:['XANH NAVY','XANH BLUE','XANH RÊU','ĐEN','TÍM MẬN'],sizes:['S','M','L','XL']},BLH:{name:'Blush',colors:['XANH BABY','XANH MINT','ĐEN','TÍM MẬN','NÂU CHOCOLATE'],sizes:['S','M','L','XL']},DOT:{name:'Dotty Girl Set',colors:['VÀNG KEM – NÂU SOCOLA','TRẮNG – ĐEN CHẤM BI','XANH BABY – XANH NAVY','HỒNG BABY – TÍM MẬN'],sizes:['S','M','L','XL']}};
 let curKhoProd='QNB';
 let khoVals=(function(){try{return JSON.parse(localStorage.getItem('hannal_kho_vals')||'{}')||{};}catch(_){return {};}})();
 Object.keys(khoVals).forEach(pk=>{khoVals[pk]=fixPlumKeys(khoVals[pk]);});
@@ -3302,8 +3329,8 @@ async function saveKho(){
 }
 
 // ═══ DASHBOARD — đọc thẳng MASTER_DASHBOARD ══════════════════════
-const PROD_KEYS=['QNB','NBL','BSL','GY3','CLD','LUN','BLH'];
-const PROD_NAMES={QNB:'Quần Nịt Bụng',NBL:'Quần NB Lót',BSL:'Bodysuite Lót',GY3:'Gym3',CLD:'Cloud',LUN:'Luna',BLH:'Blush'};
+const PROD_KEYS=['QNB','NBL','BSL','GY3','CLD','LUN','BLH','DOT'];
+const PROD_NAMES={QNB:'Quần Nịt Bụng',NBL:'Quần NB Lót',BSL:'Bodysuite Lót',GY3:'Gym3',CLD:'Cloud',LUN:'Luna',BLH:'Blush',DOT:'Dotty Girl Set'};
 let curDashProd='QNB';   // sản phẩm đang xem trên Dashboard ('ALL' = tất cả)
 function setDashTab(prod,el){
   curDashProd=prod;
@@ -3311,7 +3338,7 @@ function setDashTab(prod,el){
   if(el)el.classList.add('on');
   if(DASH_DATA)renderDash(DASH_DATA);
 }
-const PROD_CLS={QNB:'dp-nbd',NBL:'dp-nbl',BSL:'dp-bsl',GY3:'dp-gy3',CLD:'dp-cloud',LUN:'dp-luna',BLH:'dp-blush'};
+const PROD_CLS={QNB:'dp-nbd',NBL:'dp-nbl',BSL:'dp-bsl',GY3:'dp-gy3',CLD:'dp-cloud',LUN:'dp-luna',BLH:'dp-blush',DOT:'dp-dotty'};
 
 async function loadDash(){
   showLoading('Tính dashboard...');
@@ -3887,6 +3914,9 @@ const INV_PROD_CFG={
   BLH:{name:'Blush',code:'BLUSH',dot:'#a8546a',
        colors:['XANH BABY','XANH MINT','ĐEN','TÍM MẬN','NÂU CHOCOLATE'],sizes:['S','M','L','XL'],
        clrBg:{'XANH BABY':'#6d93b3','XANH MINT':'#3d8a78',ĐEN:'#2A211C','TÍM MẬN':'#5e2a63','NÂU CHOCOLATE':'#4a2a18'},clrFg:{'XANH BABY':'#e6f1fa','XANH MINT':'#d8f5ec',ĐEN:'#DCC6AA','TÍM MẬN':'#ecd2f0','NÂU CHOCOLATE':'#e0b894'}},
+  DOT:{name:'Dotty Girl Set',code:'DOTTY',dot:'#c4913a',
+       colors:['VÀNG KEM – NÂU SOCOLA','TRẮNG – ĐEN CHẤM BI','XANH BABY – XANH NAVY','HỒNG BABY – TÍM MẬN'],sizes:['S','M','L','XL'],
+       clrBg:{'VÀNG KEM – NÂU SOCOLA':'#8a6a3a','TRẮNG – ĐEN CHẤM BI':'#3a3430','XANH BABY – XANH NAVY':'#2c4a6e','HỒNG BABY – TÍM MẬN':'#7a3a62'},clrFg:{'VÀNG KEM – NÂU SOCOLA':'#f5e6c0','TRẮNG – ĐEN CHẤM BI':'#f4efe8','XANH BABY – XANH NAVY':'#d6e6f5','HỒNG BABY – TÍM MẬN':'#fde0ec'}},
 };
 
 function switchInvSec(sec,el){
@@ -5143,13 +5173,15 @@ const SALES_PROD_CFG={
   CLD:{colors:['ĐEN','NÂU','HỒNG','HỒNG BABY','XANH','VÀNG','TÍM','XANH NAVY','KEM'],sizes:['S','M','L','XL'],dot:'#7a5fa8'},
   LUN:{colors:['XANH NAVY','XANH BLUE','XANH RÊU','ĐEN','TÍM MẬN'],sizes:['S','M','L','XL'],dot:'#2a5a8a'},
   BLH:{colors:['XANH BABY','XANH MINT','ĐEN','TÍM MẬN','NÂU CHOCOLATE'],sizes:['S','M','L','XL'],dot:'#a8546a'},
+  DOT:{colors:['VÀNG KEM – NÂU SOCOLA','TRẮNG – ĐEN CHẤM BI','XANH BABY – XANH NAVY','HỒNG BABY – TÍM MẬN'],sizes:['S','M','L','XL'],dot:'#c4913a'},
 };
-const SALES_PROD_NAMES={QNB:'Quần Nịt Bụng',NBL:'NB Lót',BSL:'Bodysuit',GY3:'Gym3',CLD:'Cloud',LUN:'Luna',BLH:'Blush'};
+const SALES_PROD_NAMES={QNB:'Quần Nịt Bụng',NBL:'NB Lót',BSL:'Bodysuit',GY3:'Gym3',CLD:'Cloud',LUN:'Luna',BLH:'Blush',DOT:'Dotty Girl Set'};
 
 // Mã bên Sort (NBD/NB01/JS01) ↔ mã Đi Đơn (QNB/NBL/BSL); GY3/CLOUD giữ nguyên
-const SALES_PMAP={NBD:'QNB',NB01:'NBL',JS01:'BSL',GY3:'GY3',CLOUD:'CLD',QNB:'QNB',NBL:'NBL',BSL:'BSL',GY3_:'GY3',CLD:'CLD',LUNA:'LUN',LUN:'LUN',BLUSH:'BLH',BLH:'BLH'};
+const SALES_PMAP={NBD:'QNB',NB01:'NBL',JS01:'BSL',GY3:'GY3',CLOUD:'CLD',QNB:'QNB',NBL:'NBL',BSL:'BSL',GY3_:'GY3',CLD:'CLD',LUNA:'LUN',LUN:'LUN',BLUSH:'BLH',BLH:'BLH',DOTTY:'DOT',DOT:'DOT'};
 function salesCanonColor(pk,raw){
   const cfg=SALES_PROD_CFG[pk];if(!cfg)return raw;
+  if(pk==='DOT'){const d=dotColor(raw);return d?d.toUpperCase():(cfg.colors[0]||raw);}
   const s=(raw||'').toLowerCase();
   const want=(s.includes('đen')||s.includes('den'))?'den':(s.includes('nâu')||s.includes('nau')||s.includes('chocolate')||s.includes('socola'))?'nau':s.includes('mận')?'man':(s.includes('đỏ')||s.includes('burgundy'))?'do':(s.includes('rêu')||s.includes('reu'))?'reu':s.includes('mint')?'mint':(s.includes('xanh')&&s.includes('baby'))?'xbaby':s.includes('baby')?'baby':/\bkem\b|cream/.test(s)?'kem':(s.includes('hồng')||s.includes('hong'))?'hong':(s.includes('navy'))?'navy':(s.includes('xanh'))?'xanh':(s.includes('vàng')||s.includes('vang'))?'vang':(s.includes('tím')||s.includes('tim'))?'tim':(s.includes('nude')||s.includes('da')||s.includes('be')||s.includes('skin'))?'da':s;
   return cfg.colors.find(c=>{const cl=c.toLowerCase();return (want==='den'&&(cl==='đen'||cl==='den'))||(want==='nau'&&(cl==='nâu'||cl==='nau'||cl==='nâu chocolate'))||(want==='man'&&cl==='tím mận')||(want==='xbaby'&&cl==='xanh baby')||(want==='baby'&&cl==='hồng baby')||(want==='kem'&&cl==='kem')||(want==='hong'&&cl==='hồng')||(want==='navy'&&cl==='xanh navy')||(want==='xanh'&&(cl==='xanh'||cl==='xanh dương'||cl==='xanh blue'))||(want==='reu'&&cl==='xanh rêu')||(want==='mint'&&cl==='xanh mint')||(want==='do'&&cl==='đỏ đô')||(want==='vang'&&cl==='vàng')||(want==='tim'&&cl==='tím')||(want==='da'&&cl==='da');})||cfg.colors[0]||raw;
