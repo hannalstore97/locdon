@@ -1401,7 +1401,7 @@ function hideLoading(){document.getElementById('loadingOverlay').style.display='
 // Chuyển flat rows từ Supabase → format DASH_DATA {QNB:{action,summary,skus,tot}}
 function sbRowsToDashData(rows){
   const data={};
-  ['QNB','NBL','BSL','GY3','CLD','LUN','BLH'].forEach(pk=>{
+  ['QNB','NBL','BSL','GY3','CLD','LUN','BLH','DOT'].forEach(pk=>{
     const prodRows=rows.filter(r=>r.prod===pk);
     if(!prodRows.length)return;
     const first=prodRows[0];
@@ -2925,7 +2925,7 @@ function tdClass(s){return s==='Đang về'?'td-go':s==='Kho SEC'?'td-sec':'td-h
 function ordNormSize(pk,s){
   s=(s||'').toString().toUpperCase().replace(/\s/g,'');
   if(s==='XXXL')s='3XL';
-  if(pk==='BSL'||pk==='GY3'||pk==='CLD'||pk==='LUN'||pk==='BLH'){if(s==='XS')return 'S';if(s==='XXL')return '2XL';return s;}
+  if(pk==='BSL'||pk==='GY3'||pk==='CLD'||pk==='LUN'||pk==='BLH'||pk==='DOT'){if(s==='XS')return 'S';if(s==='XXL')return '2XL';return s;}
   if(['S','XS','XS/S','XSS'].includes(s))return 'XS/S';
   if(['M','L','M/L','ML'].includes(s))return 'M/L';
   if(['XL','XXL','2XL','XL/XXL','XL/2XL','XLXXL','XL2XL'].includes(s))return 'XL/2XL';
@@ -3407,7 +3407,7 @@ function setDashCustom(which,val){
 function renderDashSummary(){
   const el=document.getElementById('dashSummary');if(!el)return;
   const data=DASH_DATA;if(!data){el.innerHTML='';return;}
-  const clr={QNB:'#2A211C',NBL:'#1A6B5C',BSL:'#5B4636',GY3:'#BE735E',CLD:'#7a5fa8',LUN:'#2a5a8a',BLH:'#a8546a'};
+  const clr={QNB:'#2A211C',NBL:'#1A6B5C',BSL:'#5B4636',GY3:'#BE735E',CLD:'#7a5fa8',LUN:'#2a5a8a',BLH:'#a8546a',DOT:'#c4913a'};
 
   // ── Khoảng đang chọn + kỳ trước cùng độ dài ──
   const {from,to,label}=dashRangeDates();
@@ -3892,7 +3892,7 @@ function renderCeo(data){
 // ═══ INVENTORY PAGE ══════════════════════════════════════════════
 // ═══ QUẢN LÝ KHO — Logic đúng ═══════════════════════════════════
 let INV_DATA={};
-let INV_TARGET={QNB:3000,NBL:200,BSL:100,GY3:500,CLD:200,LUN:200,BLH:200};
+let INV_TARGET={QNB:3000,NBL:200,BSL:100,GY3:500,CLD:200,LUN:200,BLH:200,DOT:200};
 let curInvTab='ALL';
 let curInvProd=null;
 
@@ -3968,7 +3968,7 @@ async function computeInvData(){
   const dangRows=[...ordRowsAll.filter(r=>r.status==='Đang về'),...poRemainRows()];
   // Số kiểm kho đã đồng bộ ở syncEditsFromCloud() → syncKhoCountsFromCloud() (Supabase là bản gốc)
   INV_DATA={};
-  ['QNB','NBL','BSL','GY3','CLD','LUN','BLH'].forEach(pk=>{
+  ['QNB','NBL','BSL','GY3','CLD','LUN','BLH','DOT'].forEach(pk=>{
     const cfg=INV_PROD_CFG[pk];
     const khoMap=khoNhaNow(pk);
     const grp=(list)=>{const m={};list.filter(r=>(SALES_PMAP[r.prod]||r.prod)===pk).forEach(r=>{let nc=ordNormColor(pk,r.color),nsz=ordNormSize(pk,r.size);if(!cfg.colors.includes(nc))nc=cfg.colors[0];if(!cfg.sizes.includes(nsz))nsz=cfg.sizes[0];m[nc+'|'+nsz]=(m[nc+'|'+nsz]||0)+(r.qty||0);});return m;};
@@ -4011,7 +4011,7 @@ async function loadInventoryNew(){
 // Chuyển INV_DATA (tính sống) → DASH_DATA cho Dashboard / Size / CEO
 function invToDashData(){
   const data={};
-  ['QNB','NBL','BSL','GY3','CLD','LUN','BLH'].forEach(pk=>{
+  ['QNB','NBL','BSL','GY3','CLD','LUN','BLH','DOT'].forEach(pk=>{
     const cfg=INV_PROD_CFG[pk],pd=INV_DATA[pk];if(!pd)return;
     const skus=[];const T={s7:0,s30:0,s60:0,tongkd:0,db20:0,kho:0,sec:0,hut:0,dangve:0};
     cfg.colors.forEach(col=>cfg.sizes.forEach(sz=>{
@@ -5308,7 +5308,7 @@ function renderSalesOverview(){
     byDate[d][r.prod]=(byDate[d][r.prod]||0)+(r.qty||0);
   });
   const dates=Object.keys(byDate).sort((a,b)=>salesDateCmp(b,a));   // ngày gần nhất lên đầu
-  const prods=['QNB','NBL','BSL','GY3','CLD','LUN','BLH'];
+  const prods=['QNB','NBL','BSL','GY3','CLD','LUN','BLH','DOT'];
 
   if(!dates.length){
     document.getElementById('salesContent').innerHTML='<div style="padding:30px;text-align:center;color:#9A8070">Không có dữ liệu trong khoảng này</div>';
@@ -5441,7 +5441,7 @@ function khoNhaNow(pk,toParam){
 }
 
 function renderSalesDetail(){
-  const prods=curSalesDetailProd==='all'?['QNB','NBL','BSL','GY3','CLD','LUN','BLH']:[curSalesDetailProd];
+  const prods=curSalesDetailProd==='all'?['QNB','NBL','BSL','GY3','CLD','LUN','BLH','DOT']:[curSalesDetailProd];
   const from=document.getElementById('salesFrom').value,to=document.getElementById('salesTo').value;
   const sc=document.getElementById('salesContent');sc.classList.toggle('edit-on',EDIT_MODE);
   let html='';
