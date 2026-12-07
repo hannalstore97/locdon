@@ -5517,7 +5517,7 @@ function grabSetQty(i,v){
 }
 function grabClear(){GRAB_CART=[];renderGrabCart();}
 function renderGrab(){
-  const prods=['QNB','NBL','BSL','GY3','CLD','LUN','BLH'];
+  const prods=['QNB','NBL','BSL','GY3','CLD','LUN','BLH','DOT'];
   document.getElementById('grabSrcTabs').innerHTML=GRAB_SRCS.map(([v,l])=>
     `<button class="kho-tab${v===GRAB_SRC?' on':''}" onclick="grabSetSrc('${v}')" style="font-size:11px;padding:4px 10px">${l}</button>`).join('');
   document.getElementById('grabProdTabs').innerHTML=prods.map(pk=>
