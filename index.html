@@ -573,6 +573,8 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
 .po-new-foot b{font-size:20px}
 .po-go{padding:10px 18px;border-radius:10px;border:none;background:var(--dark);color:var(--tan);font-family:var(--f-head);font-weight:800;font-size:12.5px;cursor:pointer}
 .po-go:hover{background:var(--brown)}
+.po-sbtn.done{border-color:#2F6B4F;color:#2F6B4F;font-weight:700}
+.po-sbtn.done:hover{background:#2F6B4F;color:#fff}
 .po-sbtn{padding:7px 12px;border-radius:9px;border:1px solid rgba(220,198,170,.9);background:var(--white);color:var(--brown);font-weight:700;font-size:11.5px;cursor:pointer;font-family:var(--f-body)}
 .po-sbtn:hover{background:var(--cream)}
 .po-sbtn.danger{color:var(--red-fg);border-color:rgba(192,57,43,.35)}
@@ -4516,7 +4518,7 @@ function poLots(){
     l.qty=l.rows.reduce((s,r)=>s+(r.qty||0),0);l.rec=l.rows.reduce((s,r)=>s+(r.received||0),0);
     l.over=l.rows.reduce((s,r)=>s+poOver(r),0);l.short=l.rows.reduce((s,r)=>s+poShort(r),0);l.remain=l.rows.reduce((s,r)=>s+poRemain(r),0);
     l.pk=poParse(l.rows[0].product_code).pk;
-    l.status=l.done?(l.short>0?'Chốt thiếu':'Đã về'):l.rec>0?'Đang về':'Chờ về';
+    l.status=l.done?(l.short>0?'Hoàn thành · thiếu':'Đã về'):l.rec>0?'Đang về':'Chờ về';
     return l;
   }).sort((a,b)=>String(b.ord||'').localeCompare(String(a.ord||''))||String(b.po).localeCompare(String(a.po)));
 }
@@ -4568,7 +4570,7 @@ function poLotViewHtml(lots){
     ls.forEach(l=>{html+=poLotCard(l);});});
   return html;
 }
-const PO_ST_CLS={'Chờ về':'st-wait','Đang về':'st-go','Đã về':'st-done','Chốt thiếu':'st-short'};
+const PO_ST_CLS={'Chờ về':'st-wait','Đang về':'st-go','Đã về':'st-done','Chốt thiếu':'st-short','Hoàn thành · thiếu':'st-short'};
 function poLotCard(l){
   const cfg=INV_PROD_CFG[l.pk]||{name:l.pk,clrBg:{},clrFg:{}};
   const rows=l.rows.slice().sort((a,b)=>{const A=poParse(a.product_code),B=poParse(b.product_code);const ci=(cfg.colors||[]).indexOf(A.color)-(cfg.colors||[]).indexOf(B.color);return ci||((cfg.sizes||[]).indexOf(A.size)-(cfg.sizes||[]).indexOf(B.size));});
@@ -4599,7 +4601,8 @@ function poLotCard(l){
     <div class="po-card-f">
       ${l.done?'':`<button class="po-go" onclick="poReceive(${po})">✓ Xác nhận hàng về — cập nhật kho</button>`}
       <button class="po-sbtn" onclick="poSendNcc(${po})">📤 Gửi đơn NCC</button>
-      ${l.rows.some(r=>!poRowDone(r))?`<button class="po-sbtn" onclick="poCloseLot(${po})">Chốt cả lô</button>`:''}
+      ${l.rows.some(r=>!poRowDone(r))?`<button class="po-sbtn done" onclick="poCompleteLot(${po})" title="Đóng đơn dù chưa về đủ — phần còn thiếu không tính vào Đang về nữa">✓ Hoàn thành đơn</button>`:''}
+      ${l.done&&l.rows.some(r=>r.closed)?`<button class="po-sbtn" onclick="poReopenLot(${po})">↺ Mở lại đơn</button>`:''}
       <button class="po-sbtn danger" onclick="poDeleteLot(${po})">🗑 Xoá đơn</button>
     </div></div>`;
 }
@@ -4660,26 +4663,48 @@ async function poReceive(po){
   }catch(e){hideLoading();poShowDbError('Lỗi xác nhận hàng về',String(e.message||e));}
   finally{PO_BUSY=false;}
 }
-function poCloseDialog(list,title){
+function poCloseDialog(list,title,intro,okLabel){
   return new Promise(res=>{
-    poModal(title,`<div style="margin-bottom:8px">Xưởng không giao thêm. Sẽ chốt:</div>
+    poModal(title,`<div style="margin-bottom:8px">${intro||'Xưởng không giao thêm. Sẽ chốt:'}</div>
       <table class="po-tbl"><thead><tr><th class="l">Mã</th><th>Đặt</th><th>Đã về</th><th>Chốt thiếu</th></tr></thead><tbody>${list.map(r=>{const p=poParse(r.product_code);return `<tr><td class="l">${poEsc(p.color)}·${poEsc(p.size)}</td><td>${r.qty}</td><td>${r.received||0}</td><td class="neg">thiếu ${(r.qty||0)-(r.received||0)}</td></tr>`;}).join('')}</tbody></table>
       <label class="po-f" style="margin-top:10px">Lý do (không bắt buộc)<input id="poCloseNote" type="text" placeholder="VD: xưởng hết vải"></label>
       <div class="po-muted" style="margin-top:6px">Phần thiếu sẽ không còn tính vào Đang về. Không cộng/trừ kho.</div>`,
-      [{label:'Hủy',onClick:()=>res(null)},{label:'Chốt thiếu',danger:true,keep:true,onClick:()=>{const n=document.getElementById('poCloseNote').value.trim();poCloseModal();res(n);}}]);
+      [{label:'Hủy',onClick:()=>res(null)},{label:okLabel||'Chốt thiếu',danger:true,keep:true,onClick:()=>{const n=document.getElementById('poCloseNote').value.trim();poCloseModal();res(n);}}]);
   });
 }
-async function poApplyClose(list){
-  const note=await poCloseDialog(list,list.length>1?`Chốt cả lô — ${poEsc(list[0].name)}`:'Chốt thiếu');
+async function poApplyClose(list,opt){
+  opt=opt||{};
+  const note=await poCloseDialog(list,opt.title||(list.length>1?`Chốt cả lô — ${poEsc(list[0].name)}`:'Chốt thiếu'),opt.intro,opt.okLabel);
   if(note===null)return;
   showLoading('Đang chốt...');
   try{
     for(const r of list){const got=await poPatch('supplier_orders','id=eq.'+r.id,{closed:true,short_qty:Math.max(0,(r.qty||0)-(r.received||0)),close_note:note,status:'Chốt thiếu'});if(!got.length)throw new Error('không sửa được dòng (kiểm tra quyền UPDATE)');}
-    await loadPoData();INV_DATA={};hideLoading();toast(`✓ Đã chốt thiếu ${list.reduce((s,r)=>s+(r.qty||0)-(r.received||0),0)}c`,'ok');renderPoList();
+    await loadPoData();INV_DATA={};hideLoading();const sh=list.reduce((s,r)=>s+(r.qty||0)-(r.received||0),0);toast(opt.done?`✓ Đã hoàn thành đơn ${list[0].name} · thiếu ${sh}c — chuyển sang tab Đã về`:`✓ Đã chốt thiếu ${sh}c`,'ok');renderPoList();
   }catch(e){hideLoading();poShowDbError('Lỗi chốt thiếu',String(e.message||e));}
 }
 function poCloseRow(id){const r=poFind(id);if(r)poApplyClose([r]);}
 function poCloseLot(po){const list=PO_ROWS.filter(r=>r.po_code===po&&!poRowDone(r));if(!list.length){toast('Không còn dòng nào thiếu','err');return;}poApplyClose(list);}
+// Hoàn thành đơn: đóng cả lô dù hàng về chưa đủ (dòng thiếu → chốt thiếu, lô chuyển sang tab Đã về)
+function poCompleteLot(po){
+  const rows=PO_ROWS.filter(r=>r.po_code===po);
+  const typed=rows.some(r=>!r.closed&&(parseInt(document.getElementById('por-'+r.id)?.value)||0)>0);
+  if(typed){toast('Bạn đã nhập "SL về" nhưng chưa bấm Xác nhận hàng về — xác nhận trước rồi mới Hoàn thành đơn','err');return;}
+  const list=rows.filter(r=>!poRowDone(r));
+  if(!list.length){toast('Đơn đã về đủ','err');return;}
+  const rec=rows.reduce((s,r)=>s+(r.received||0),0),q=rows.reduce((s,r)=>s+(r.qty||0),0);
+  poApplyClose(list,{done:true,title:`Hoàn thành đơn — ${poEsc(rows[0].name)}`,okLabel:'✓ Hoàn thành đơn',
+    intro:`Đơn mới về <b>${rec.toLocaleString()}/${q.toLocaleString()}c</b>. Bấm Hoàn thành thì đơn chuyển sang tab <b>Đã về</b>, các dòng dưới đây ghi nhận thiếu:`});
+}
+async function poReopenLot(po){
+  const list=PO_ROWS.filter(r=>r.po_code===po&&r.closed);if(!list.length)return;
+  const ok=await poAsk('Mở lại đơn',`Mở lại <b>${poEsc(list[0].name)}</b>? ${list.length} dòng đang chốt thiếu sẽ quay lại chờ về (tính lại vào cột Đang về).`,'↺ Mở lại');
+  if(!ok)return;
+  showLoading('Đang mở lại...');
+  try{
+    for(const r of list){const got=await poPatch('supplier_orders','id=eq.'+r.id,{closed:false,short_qty:0,close_note:'',status:(r.received||0)>=(r.qty||0)?'Đã về':(r.received||0)>0?'Đang về':'Chờ về'});if(!got.length)throw new Error('không sửa được dòng');}
+    await loadPoData();INV_DATA={};hideLoading();toast('✓ Đã mở lại đơn — chờ xưởng giao bù','ok');renderPoList();
+  }catch(e){hideLoading();toast('Lỗi mở lại: '+e.message,'err');}
+}
 async function poReopen(id){
   const r=poFind(id);if(!r)return;
   try{const got=await poPatch('supplier_orders','id=eq.'+id,{closed:false,short_qty:0,close_note:'',status:(r.received||0)>=(r.qty||0)?'Đã về':'Đang về'});if(!got.length)throw new Error('không sửa được dòng');
