@@ -2559,7 +2559,7 @@ async function doDeleteSalesByDate(dateStr,btn){
     try{await fetch(`${SB_URL}/rest/v1/sales_log?${filt}`,{method:'DELETE',headers:{...H,'Prefer':'return=minimal'}});}catch(_){}
     // 2) Kiểm tra còn dòng nào của ngày đó không
     let remain=[];
-    try{const r=await fetch(`${SB_URL}/rest/v1/sales_log?${filt}&select=date,prod,color,size,qty`,{headers:H});if(r.ok)remain=(await r.json())||[];}catch(_){}
+    try{const r=await fetch(`${SB_URL}/rest/v1/sales_log?${filt}&select=date,prod,color,size,qty,platform`,{headers:H});if(r.ok)remain=((await r.json())||[]).map(x=>salesIsAoLuna(x)?{...x,prod:'LUNA_AO'}:x);}catch(_){}
     if(!remain.length){
       closeSalesModal();
       toast(`🗑 Đã xoá sạch dữ liệu ngày ${dateStr}. Đang tải lại…`,'ok');
@@ -5406,7 +5406,11 @@ function salesCanonColor(pk,raw){
   const want=(s.includes('đen')||s.includes('den'))?'den':(s.includes('nâu')||s.includes('nau')||s.includes('chocolate')||s.includes('socola'))?'nau':s.includes('mận')?'man':(s.includes('đỏ')||s.includes('burgundy'))?'do':(s.includes('rêu')||s.includes('reu'))?'reu':/xanh\s*l[áa](?!m)|green/.test(s)?'xla':s.includes('mint')?'mint':(s.includes('xanh')&&s.includes('baby'))?'xbaby':s.includes('baby')?'baby':/\bkem\b|cream/.test(s)?'kem':(s.includes('hồng')||s.includes('hong'))?'hong':(s.includes('navy'))?'navy':(s.includes('xanh'))?'xanh':(s.includes('vàng')||s.includes('vang'))?'vang':(s.includes('tím')||s.includes('tim'))?'tim':(s.includes('nude')||s.includes('da')||s.includes('be')||s.includes('skin'))?'da':s;
   return cfg.colors.find(c=>{const cl=c.toLowerCase();return (want==='den'&&(cl==='đen'||cl==='den'))||(want==='nau'&&(cl==='nâu'||cl==='nau'||cl==='nâu chocolate'))||(want==='man'&&cl==='tím mận')||(want==='xbaby'&&cl==='xanh baby')||(want==='baby'&&cl==='hồng baby')||(want==='kem'&&cl==='kem')||(want==='hong'&&cl==='hồng')||(want==='navy'&&cl==='xanh navy')||(want==='xanh'&&(cl==='xanh'||cl==='xanh dương'||cl==='xanh blue'))||(want==='reu'&&cl==='xanh rêu')||(want==='mint'&&cl==='xanh mint')||(want==='xla'&&cl==='xanh lá')||(want==='do'&&cl==='đỏ đô')||(want==='vang'&&cl==='vàng')||(want==='tim'&&cl==='tím')||(want==='da'&&cl==='da');})||cfg.colors[0]||raw;
 }
-function normSalesRow(r){const pk=SALES_PMAP[r.prod]||r.prod;return{date:r.date,prod:pk,color:salesCanonColor(pk,r.color),size:r.size,qty:r.qty||0};}
+// 'LUNA' trong sales_log là mã SET cũ, nhưng trùng chữ với mã kho của ÁO Luna (LUN+A).
+// → Mặc định là cả set. Chỉ là ÁO khi do trang tạo đơn tay / điền tay của bản tách set ghi (từ 22/12/2026, trước khi đổi sang ghi LUNA_AO).
+function salesIsAoLuna(r){return r.prod==='LUNA'&&(r.platform==='Điền tay'||(GRAB_SRCS.some(x=>x[0]===r.platform)&&toYMD(r.date)>='2026-12-22'));}
+function salesDbProd(pk){const S=SETS.find(x=>x.pk===setPk(pk)&&pk!==x.pk);return S?S.code+(pk.endsWith('A')?'_AO':'_QUAN'):pk;}   // mã ghi xuống sales_log: luôn rõ áo/quần
+function normSalesRow(r){const pk=r.prod==='LUNA'?(salesIsAoLuna(r)?'LUNA':'LUN'):(SALES_PMAP[r.prod]||r.prod);return{date:r.date,prod:pk,color:salesCanonColor(pk,r.color),size:r.size,qty:r.qty||0};}
 // Đơn cũ ghi theo set → 1 dòng áo + 1 dòng quần
 function normSalesRows(r){const n=normSalesRow(r);return SET_PKS.includes(n.prod)?SET_PARTS.map(P=>({...n,prod:n.prod+P.k})):[n];}
 // ▼▼▼ Số liệu gốc từ Google Sheet (1/6/2026 → nay) — sẽ điền sau khi có CSV 4 tab ▼▼▼
@@ -5845,7 +5849,7 @@ function confirmGrab(){
 async function doGrab(btn,dstr){
   if(_salesWriting)return;_salesWriting=true;
   if(btn){btn.disabled=true;btn.textContent='Đang ghi…';btn.style.opacity=.7;}
-  const items=GRAB_CART.map(it=>({date:dstr,prod:it.prod,color:it.color,size:it.size,qty:it.qty,platform:GRAB_SRC}));
+  const items=GRAB_CART.map(it=>({date:dstr,prod:salesDbProd(it.prod),color:it.color,size:it.size,qty:it.qty,platform:GRAB_SRC}));
   const tot=items.reduce((s,x)=>s+x.qty,0);
   try{
     const res=await fetch(`${SB_URL}/rest/v1/sales_log`,{method:'POST',
@@ -5926,7 +5930,7 @@ async function saveManualGrid(){
   const items=[];
   document.querySelectorAll('#manualGrid input[type=number]').forEach(inp=>{
     const q=parseInt(inp.value)||0;
-    if(q>0)items.push({date:dstr,prod:pk,color:inp.dataset.col,size:inp.dataset.sz,qty:q,platform:'Điền tay'});
+    if(q>0)items.push({date:dstr,prod:salesDbProd(pk),color:inp.dataset.col,size:inp.dataset.sz,qty:q,platform:'Điền tay'});
   });
   if(!items.length){toast('Chưa nhập số nào!','err');return;}
   try{
