@@ -555,7 +555,19 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
 .kv-mbtn-go{background:var(--dark);color:var(--tan);border-color:var(--dark)}
 /* Set tách rời: Áo bên trái · Quần bên phải, mỗi màu 1 hàng (màn hẹp / điện thoại: xếp chồng Áo rồi Quần) */
 #page-inventory{max-width:1720px}
-#inventoryContent{container-type:inline-size}
+#page-sales{max-width:1720px}
+#inventoryContent,#salesContent{container-type:inline-size}
+/* Đi Đơn chi tiết: Áo | Quần cạnh nhau, cùng cột ngày */
+.sd-row{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}
+.sd-cell{min-width:0}
+.sd-tag{display:inline-block;font-family:var(--f-head);font-size:11px;font-weight:800;color:#F7E3A6;background:#3a2722;border-radius:6px;padding:3px 10px;margin-top:10px}
+.sd-cell.sd-q .sd-tag{background:#24424a}
+/* tên cột Size dính sát cột Màu, số không lòi ra khe giữa khi kéo ngang */
+.ord-lot-tbl th.stk2{box-shadow:-3px 0 0 var(--cream)}.ord-lot-tbl td.stk2{box-shadow:-3px 0 0 var(--white)}
+.sd-row .ord-lot-tbl th:not(.stk1):not(.stk2){min-width:44px!important;padding:6px 3px}
+.sd-row .ord-lot-tbl td:not(.stk1):not(.stk2):not(.fix){padding:6px 3px}
+.sd-row .ord-lot-tbl .stk2{width:40px;min-width:40px;padding-left:8px;padding-right:4px}
+@container (min-width:860px){.sd-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .kv-solo{max-width:1100px}
 .kv-pname{color:#F7E3A6;margin-right:7px}
 .kv-row{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}
@@ -5555,9 +5567,9 @@ function salesDateCmp(a,b){const A=a.split('/').reverse().join(''),B=b.split('/'
 function salesInRange(dateStr,from,to){let d=dateStr;if(d.includes('/')){const p=d.split('/');d=`${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`;}return (!from||d>=from)&&(!to||d<=to);}
 
 // Bảng chi tiết chuẩn (Màu dọc | Size | các ngày | cột cuối). lastMode: 'sum' (Tổng) hoặc 'latest' (Tồn nay)
-function detailTableHtml(pk,rows,label,accent,lastMode,tableKey,dateLabels){
+function detailTableHtml(pk,rows,label,accent,lastMode,tableKey,dateLabels,allDates){
   const cfg=SALES_PROD_CFG[pk];
-  const dates=[...new Set(rows.map(r=>r.date))].sort(salesDateCmp);
+  const dates=[...new Set(allDates||rows.map(r=>r.date))].sort(salesDateCmp);
   const lastLbl=lastMode==='latest'?'Tồn nay':'Tổng';
   const labelHtml=`<div style="font-size:11px;font-weight:700;color:${accent};margin:10px 0 5px;font-family:var(--f-head);letter-spacing:.03em">${label}</div>`;
   if(!dates.length)return labelHtml+`<div style="padding:12px;text-align:center;color:#9A8070;font-size:12px">Chưa có dữ liệu trong khoảng này</div>`;
@@ -5566,7 +5578,7 @@ function detailTableHtml(pk,rows,label,accent,lastMode,tableKey,dateLabels){
   let thRow=`<th class="stk1">Màu</th><th class="stk2">Size</th>`;
   dates.forEach(d=>{
     const lot=dateLabels&&dateLabels[d]?`<div style="font-weight:700;color:#8a5a2b;font-size:8px;margin-top:2px;line-height:1.15;white-space:normal">📦 ${dateLabels[d]}</div>`:'';
-    thRow+=`<th style="min-width:80px;max-width:110px;text-align:center;font-size:10px;font-family:var(--f-mono)">${d}${lot}</th>`;
+    thRow+=`<th style="min-width:80px;max-width:110px;text-align:center;font-size:10px;font-family:var(--f-mono)" title="${d}">${allDates?d.slice(0,5):d}${lot}</th>`;
   });
   thRow+=`<th style="background:var(--dark);color:var(--tan);min-width:70px">${lastLbl}</th>`;
   let tbody='';
@@ -5661,6 +5673,7 @@ function renderSalesDetail(){
   }
   prods.forEach(pk=>{
     const cfg=SALES_PROD_CFG[pk];
+    if(setPk(pk)!==pk){if(pk.endsWith('A'))html+=salesSetHtml(setPk(pk),from,to);return;}   // set tách rời: Áo | Quần cạnh nhau
     const ordRows=mergeOverride(SALES_DATA.filter(r=>r.prod===pk),EDITS.ord,pk).filter(r=>salesInRange(r.date,from,to));
     const khoRows=computeKhoRows(pk,from,to);
     const arrRows=mergeOverride(getArrRows(pk),EDITS.arr,pk).filter(r=>salesInRange(r.date,from,to));
@@ -5678,6 +5691,40 @@ function renderSalesDetail(){
     </div>`;
   });
   sc.innerHTML=html;
+  salesPairInit(sc);
+}
+// 3 bảng (đơn đi · tồn · hàng về) của 1 set, mỗi bảng Áo bên trái, Quần bên phải, chung các cột ngày
+function salesSetHtml(g,from,to){
+  const pks=[g+'A',g+'Q'],cfg=SALES_PROD_CFG[pks[0]],S=SETS.find(x=>x.pk===g);
+  const ord=pks.map(pk=>mergeOverride(SALES_DATA.filter(r=>r.prod===pk),EDITS.ord,pk).filter(r=>salesInRange(r.date,from,to)));
+  const kho=pks.map(pk=>computeKhoRows(pk,from,to));
+  const arr=pks.map(pk=>mergeOverride(getArrRows(pk),EDITS.arr,pk).filter(r=>salesInRange(r.date,from,to)));
+  const union=l=>[...new Set(l.flat().map(r=>r.date))].sort(salesDateCmp);
+  const kd=union(kho);
+  // Ngày chỉ 1 bên có phát sinh: bên kia vẫn hiện đúng số tồn của ngày đó
+  kho.forEach((rows,i)=>{const has=new Set(rows.map(r=>r.date));kd.filter(d=>!has.has(d)).forEach(d=>{const m=khoNhaNow(pks[i],toYMD(d));cfg.colors.forEach(c=>cfg.sizes.forEach(z=>{const v=m[c+'|'+z]||0;if(v)rows.push({date:d,prod:pks[i],color:c,size:z,qty:v});}));});});
+  const row=(key,rows,label,mode,dates,lots)=>`<div class="sd-row" data-sd="${g}-${key}">${pks.map((pk,i)=>`<div class="sd-cell${i?' sd-q':''}"><span class="sd-tag">${i?'QUẦN':'ÁO'} ${S.name.toUpperCase()}</span>${detailTableHtml(pk,rows[i],label,cfg.dot,mode,key,lots?dateLotMap(pk,from,to):null,dates)}${lots?arrLotLegend(pk,from,to):''}</div>`).join('')}</div>`;
+  return `<div class="ord-prod-block" style="margin-bottom:22px">
+      <div class="ord-prod-hd" style="background:linear-gradient(90deg,${cfg.dot}18 0%,transparent 100%)">
+        <div style="width:10px;height:10px;border-radius:50%;background:${cfg.dot}"></div>
+        <span class="ord-prod-nm">${S.name}</span><span class="ord-prod-code">ÁO · QUẦN</span>
+      </div>
+      <div style="padding:6px 4px 8px">
+        ${row('ord',ord,'📤 Đơn đi mỗi ngày','sum',union(ord))}
+        ${row('kho',kho,'🏠 Tồn kho nhà (hôm trước − đơn đi + hàng về)','latest',kd)}
+        ${row('arr',arr,'📦 Hàng mới về kho nhà','sum',union(arr),true)}
+      </div>
+    </div>`;
+}
+// Mở sẵn ở ngày mới nhất; kéo bên này thì bên kia kéo theo (nhớ vị trí khi bảng vẽ lại sau khi sửa ô)
+const SD_SCROLL={};
+function salesPairInit(sc){
+  sc.querySelectorAll('.sd-row').forEach(row=>{
+    const bx=[...row.querySelectorAll('.ord-tbl-outer')],key=row.dataset.sd;if(!bx.length)return;
+    const hs=bx.map(b=>b.querySelector('thead tr'));const h=Math.max(...hs.map(x=>x.offsetHeight));hs.forEach(x=>{x.style.height=h+'px';});
+    bx.forEach(b=>{b.scrollLeft=b.scrollWidth-b.clientWidth-(SD_SCROLL[key]||0);
+      b.addEventListener('scroll',()=>{SD_SCROLL[key]=b.scrollWidth-b.clientWidth-b.scrollLeft;bx.forEach(o=>{if(o!==b&&Math.abs(o.scrollLeft-b.scrollLeft)>1)o.scrollLeft=b.scrollLeft;});},{passive:true});});
+  });
 }
 
 // ─── ĐƠN GRAB TẠO TAY: bấm chọn SP → hộp xác nhận → ghi sales_log (kho nhà tự trừ) ───
