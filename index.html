@@ -1025,11 +1025,11 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
       <button class="kho-tab" onclick="setInvTab('NBL',this)">NB Lót</button>
       <button class="kho-tab" onclick="setInvTab('BSL',this)">Bodysuit</button>
       <button class="kho-tab" onclick="setInvTab('GY3',this)">Gym3</button>
-      <button class="kho-tab" onclick="setInvTab('CLDA',this)">Áo Cloud</button><button class="kho-tab" onclick="setInvTab('CLDQ',this)">Quần Cloud</button>
-    <button class="kho-tab" onclick="setInvTab('LUNA',this)">Áo Luna</button><button class="kho-tab" onclick="setInvTab('LUNQ',this)">Quần Luna</button>
-    <button class="kho-tab" onclick="setInvTab('BLHA',this)">Áo Blush</button><button class="kho-tab" onclick="setInvTab('BLHQ',this)">Quần Blush</button>
-    <button class="kho-tab" onclick="setInvTab('DOTA',this)">Áo Dotty</button><button class="kho-tab" onclick="setInvTab('DOTQ',this)">Quần Dotty</button>
-    <button class="kho-tab" onclick="setInvTab('RBGA',this)">Áo Rebel</button><button class="kho-tab" onclick="setInvTab('RBGQ',this)">Quần Rebel</button>
+      <button class="kho-tab" onclick="setInvTab('CLD',this)">Cloud</button>
+    <button class="kho-tab" onclick="setInvTab('LUN',this)">Luna</button>
+    <button class="kho-tab" onclick="setInvTab('BLH',this)">Blush</button>
+    <button class="kho-tab" onclick="setInvTab('DOT',this)">Dotty</button>
+    <button class="kho-tab" onclick="setInvTab('RBG',this)">Rebel</button>
     </div>
     <div class="card" id="updateKhoCard" style="display:none">
       <div class="card-body" style="padding:18px 22px">
@@ -4328,7 +4328,7 @@ function renderInventoryNew(){
       <button onclick="openUpdateKho('${pk}')" class="kv-mini">✏️ Đếm kho</button><span style="font-size:10px;color:#9A8070">Snapshot: ${getLatestSnapDate(pk)}</span></div>`;};
   prodsToShow.forEach(pk=>{
     const cfg=INV_PROD_CFG[pk],g=setPk(pk);if(!cfg)return;
-    if(g!==pk&&curInvTab!==pk){   // tab Tất cả — set tách rời: vẽ Áo | Quần cạnh nhau, cùng màu cùng hàng
+    if(g!==pk){   // set tách rời: vẽ Áo | Quần cạnh nhau, cùng màu cùng hàng
       if(pk.endsWith('Q'))return;const q=g+'Q';
       html+=`<div class="kv-prod"><div class="kv-row">${head(pk)}${head(q)}</div>${cfg.colors.map(col=>`<div class="kv-row">${invColorBlock(pk,col)}${invColorBlock(q,col)}</div>`).join('')}</div>`;
       return;
