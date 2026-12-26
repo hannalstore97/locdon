@@ -1022,15 +1022,16 @@ select:focus,input[type=text]:focus,input[type=date]:focus{border-color:var(--te
       <button class="kho-tab" onclick="setInvTab('NBL',this)">NB Lót</button>
       <button class="kho-tab" onclick="setInvTab('BSL',this)">Bodysuit</button>
       <button class="kho-tab" onclick="setInvTab('GY3',this)">Gym3</button>
-      <button class="kho-tab" onclick="setInvTab('CLD',this)">Cloud</button>
-    <button class="kho-tab" onclick="setInvTab('LUN',this)">Luna</button>
-    <button class="kho-tab" onclick="setInvTab('BLH',this)">Blush</button>
-    <button class="kho-tab" onclick="setInvTab('DOT',this)">Dotty</button>
-    <button class="kho-tab" onclick="setInvTab('RBG',this)">Rebel</button>
+      <button class="kho-tab" onclick="setInvTab('CLDA',this)">Áo Cloud</button><button class="kho-tab" onclick="setInvTab('CLDQ',this)">Quần Cloud</button>
+    <button class="kho-tab" onclick="setInvTab('LUNA',this)">Áo Luna</button><button class="kho-tab" onclick="setInvTab('LUNQ',this)">Quần Luna</button>
+    <button class="kho-tab" onclick="setInvTab('BLHA',this)">Áo Blush</button><button class="kho-tab" onclick="setInvTab('BLHQ',this)">Quần Blush</button>
+    <button class="kho-tab" onclick="setInvTab('DOTA',this)">Áo Dotty</button><button class="kho-tab" onclick="setInvTab('DOTQ',this)">Quần Dotty</button>
+    <button class="kho-tab" onclick="setInvTab('RBGA',this)">Áo Rebel</button><button class="kho-tab" onclick="setInvTab('RBGQ',this)">Quần Rebel</button>
     </div>
     <div class="card" id="updateKhoCard" style="display:none">
       <div class="card-body" style="padding:18px 22px">
         <div style="font-family:var(--f-head);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brown);margin-bottom:6px" id="updateKhoTitle">Đếm kho hôm nay</div>
+        <div id="updateKhoParts" style="display:none;gap:6px;flex-wrap:wrap;margin:4px 0 10px"></div>
         <div style="font-size:11px;color:#9A8070;margin-bottom:12px">Nhập số đếm thực tế · hệ thống sẽ dùng số này làm gốc và tự trừ đi đơn từ ngày này</div>
         <div style="margin-bottom:10px">
           <div class="manual-lbl">Ngày đếm kho</div>
@@ -4325,7 +4326,7 @@ function renderInventoryNew(){
       <button onclick="openUpdateKho('${pk}')" class="kv-mini">✏️ Đếm kho</button><span style="font-size:10px;color:#9A8070">Snapshot: ${getLatestSnapDate(pk)}</span></div>`;};
   prodsToShow.forEach(pk=>{
     const cfg=INV_PROD_CFG[pk],g=setPk(pk);if(!cfg)return;
-    if(g!==pk){   // set tách rời: vẽ Áo | Quần cạnh nhau, cùng màu cùng hàng
+    if(g!==pk&&curInvTab!==pk){   // tab Tất cả — set tách rời: vẽ Áo | Quần cạnh nhau, cùng màu cùng hàng
       if(pk.endsWith('Q'))return;const q=g+'Q';
       html+=`<div class="kv-prod"><div class="kv-row">${head(pk)}${head(q)}</div>${cfg.colors.map(col=>`<div class="kv-row">${invColorBlock(pk,col)}${invColorBlock(q,col)}</div>`).join('')}</div>`;
       return;
@@ -4994,9 +4995,31 @@ function poSendNcc(po){
 
 function openUpdateKho(prodKey){
   const pass=prompt('Nhập mật khẩu:');if(pass===null)return;if(pass!=='1258'){toast('Sai mật khẩu!','err');return;}
-  curInvProd=prodKey;const cfg=INV_PROD_CFG[prodKey];
-  document.getElementById('updateKhoTitle').textContent=`Đếm kho — ${cfg.name}`;
+  UPKHO_DRAFT={};
+  fillUpdateKho(prodKey);
   document.getElementById('khoSnapDate').value=localYMD();
+  document.getElementById('updateKhoCard').style.display='block';
+  document.getElementById('updateKhoCard').scrollIntoView({behavior:'smooth'});
+}
+// Áo và Quần đếm riêng, lưu riêng. Số đang gõ dở của món kia được giữ khi chuyển qua lại (chỉ giữ ô đã sửa).
+let UPKHO_DRAFT={};
+function upkhoOther(pk){return setPk(pk)===pk?null:setPk(pk)+(pk.endsWith('A')?'Q':'A');}
+function upkhoKeepDraft(){
+  if(!curInvProd)return;const d={};
+  document.querySelectorAll('#updateKhoInputs input[type=number]').forEach(i=>{if(i.value!==i.defaultValue)d[i.id]=i.value;});
+  UPKHO_DRAFT[curInvProd]=d;
+}
+function switchUpdateKho(pk){
+  if(pk===curInvProd)return;
+  const mode=(document.querySelector('input[name="khoSnapMode"]:checked')||{}).value||'now';
+  upkhoKeepDraft();fillUpdateKho(pk,mode);
+}
+function fillUpdateKho(prodKey,mode){
+  curInvProd=prodKey;const cfg=INV_PROD_CFG[prodKey];
+  const parts=document.getElementById('updateKhoParts'),g=setPk(prodKey);
+  parts.style.display=g===prodKey?'none':'flex';
+  parts.innerHTML=g===prodKey?'':[g+'A',g+'Q'].map(pk=>`<button class="kho-tab${pk===prodKey?' on':''}" onclick="switchUpdateKho('${pk}')">${INV_PROD_CFG[pk].name}</button>`).join('');
+  document.getElementById('updateKhoTitle').textContent=`Đếm kho — ${cfg.name}`;
   let tbl=`<table class="lot-inp-tbl"><thead><tr><th style="text-align:left;padding-left:10px;min-width:60px">Màu</th>${cfg.sizes.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>`;
   cfg.colors.forEach(col=>{
     const bg=cfg.clrBg[col]||'#2A211C',fg=cfg.clrFg[col]||'#DCC6AA';
@@ -5011,10 +5034,10 @@ function openUpdateKho(prodKey){
     <label style="cursor:pointer"><input type="radio" name="khoSnapMode" value="start"> Đầu ngày — còn trừ đơn của cả ngày đếm</label>
   </div>`;
   document.getElementById('updateKhoInputs').innerHTML=tbl;
-  document.getElementById('updateKhoCard').style.display='block';
-  document.getElementById('updateKhoCard').scrollIntoView({behavior:'smooth'});
+  Object.entries(UPKHO_DRAFT[prodKey]||{}).forEach(([id,v])=>{const i=document.getElementById(id);if(i)i.value=v;});
+  if(mode){const m=document.querySelector(`input[name="khoSnapMode"][value="${mode}"]`);if(m)m.checked=true;}
 }
-function closeUpdateKho(){document.getElementById('updateKhoCard').style.display='none';curInvProd=null;}
+function closeUpdateKho(){document.getElementById('updateKhoCard').style.display='none';curInvProd=null;UPKHO_DRAFT={};}
 
 // Ngày theo giờ máy (VN), không dùng toISOString (UTC → trước 7h sáng bị lùi 1 ngày)
 function localYMD(d){d=d||new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
@@ -5053,8 +5076,13 @@ async function saveKhoSnapshot(){
   let kcErr='';
   try{await kcPush(upRows);}catch(e){cloudOk=false;kcErr=String(e.message||e);console.warn('sync kho_counts:',kcErr);}
   sbInsert('kho_snapshot',snapRows).catch(e=>console.warn('kho_snapshot:',e&&e.message));
+  const other=upkhoOther(pk),draft=other&&UPKHO_DRAFT[other];
   closeUpdateKho();
   await loadInventoryNew();
+  if(draft&&Object.keys(draft).length&&!curInvProd){   // món kia còn số gõ dở chưa lưu → mở lại để lưu tiếp
+    UPKHO_DRAFT={[other]:draft};fillUpdateKho(other,mode);
+    document.getElementById('khoSnapDate').value=date;document.getElementById('updateKhoCard').style.display='block';
+  }
   // Kiểm tra lại: Kho nhà sau khi tính phải đúng số vừa nhập (nếu ngày đếm là hôm nay)
   if(date===localYMD()){
     const bad=[];cfg.colors.forEach(col=>cfg.sizes.forEach(sz=>{const got=INV_DATA[pk]?.[col]?.[sz]?.khoNha;const want=typed[col+'|'+sz];if(got!==want)bad.push(`${col} ${sz}: nhập ${want} → hiện ${got}`);}));
